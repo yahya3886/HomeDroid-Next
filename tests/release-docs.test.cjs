@@ -138,7 +138,7 @@ test('the website links to exactly the files a complete release must have; the f
   const root = path.resolve(__dirname, '..');
   const names = expectedAssets(documented(root).name);
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-  assert.match(readme, /HomeDroid-Next\\/releases/);
+  assert.match(readme, /HomeDroid-Next\/releases/);
   for (const file of ['site/index.html']) {
     const text = fs.readFileSync(path.join(root, file), 'utf8');
     const linked = [...text.matchAll(/releases\/download\/v[^/]+\/([^)"'\s<]+)/g)].map(m => m[1]).filter(n => !/\.mp4$/.test(n));
