@@ -109,7 +109,18 @@ jobs:
           if [ -n "$HOMEDROID_KEYSTORE_B64" ] && [ -n "$HOMEDROID_KEYSTORE_PASSWORD" ] && [ -n "$HOMEDROID_KEY_ALIAS" ] && [ -n "$HOMEDROID_KEY_PASSWORD" ]; then
             echo "$HOMEDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
             export HOMEDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
-            trap 'rm -f "$RUNNER_TEMP/release.jks"' EXIT
+            trap 'rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/key-check.csr"' EXIT
+            echo "Checking release keystore format, password and alias..."
+            keytool -list -keystore "$HOMEDROID_KEYSTORE" \
+              -storepass:env HOMEDROID_KEYSTORE_PASSWORD \
+              -alias "$HOMEDROID_KEY_ALIAS"
+            echo "Checking private-key password..."
+            keytool -certreq -keystore "$HOMEDROID_KEYSTORE" \
+              -storepass:env HOMEDROID_KEYSTORE_PASSWORD \
+              -keypass:env HOMEDROID_KEY_PASSWORD \
+              -alias "$HOMEDROID_KEY_ALIAS" \
+              -file "$RUNNER_TEMP/key-check.csr"
+            rm -f "$RUNNER_TEMP/key-check.csr"
             ./gradlew assembleRelease
             rm -f "$RUNNER_TEMP/release.jks"
             echo "release_ready=true" >> "$GITHUB_OUTPUT"
