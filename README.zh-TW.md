@@ -10,7 +10,7 @@
   **將閒置的 Android 手機變成自架家用伺服器。**
 </p>
 
-**[English](README.md) · [العربية](README.ar.md) · [繁體中文（台灣）](README.zh-TW.md)**
+**[English](README.md) · [العربية](README.ar.md) · [繁體中文（台灣）](README.zh-TW.md) · [Türkçe](README.tr.md)**
 
 HomeDroid Next 是由社群維護的 [Homedroid](https://github.com/sudiptacmd/homedroid) 分支版本。Homedroid 最初由 [Sudipta Goswami](https://github.com/sudiptacmd) 開發。HomeDroid Next 延續原專案，讓你能將閒置 Android 手機當作小型家用伺服器，並透過網頁控制台管理服務。這是社群維護的衍生專案，並非原始上游專案本身。
 
