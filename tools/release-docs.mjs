@@ -50,8 +50,8 @@ export function versionCode(number, suffix = '') {
   const parts = number.split('.').map(Number);
   const [a, b, c = 0, d = 0] = parts;
   const serial = parts.length === 3 && /^-\d+$/.test(suffix) ? Number(suffix.slice(1)) : d;
-  if (parts.length === 3 && /^-\d+$/.test(suffix) && serial > 9) {
-    throw new Error(`numeric release suffix ${suffix} exceeds the supported 0–9 sequence; bump the patch version`);
+  if (parts.length === 3 && /^-\d+$/.test(suffix) && !/^[1-9]$/.test(suffix.slice(1))) {
+    throw new Error(`numeric release suffix ${suffix} must be a single digit from 1 to 9; bump the patch version`);
   }
   return ((a * 1000 + b * 100 + c) * 10) + serial;
 }
