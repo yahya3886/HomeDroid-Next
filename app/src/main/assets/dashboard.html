@@ -10914,7 +10914,7 @@ function bkFilesHtml(id, s) {
   if (!f.length) return '<div class="hint">No backup files found in the backup folder.</div>';
   return `<div class="stack" style="gap:6px;padding-inline-start:12px">${f.map(x => `<div class="row" style="gap:10px;flex-wrap:wrap"><div class="grow" style="flex:1 1 220px;min-width:0">
     <div class="hint mono ellipsis" dir="ltr" translate="no">${esc(x.name)}</div><div class="hint"><span translate="no">${esc(bkWhen(x.time, loc))} · ${esc(bytes(x.bytes))}</span></div></div>
-    ${x.preRestore ? '<span class="chip">Before a restore</span>' : ''}<button class="btn sm danger" data-act="bkRestore" data-id="${esc(id)}" data-file="${esc(x.name)}" ${s.running ? 'disabled' : ''}>${icon('restart')}Restore</button></div>`).join('')}</div>`;
+    ${x.preRestore ? '<span class="chip">Before a restore</span>' : ''}<button class="btn sm danger" data-act="bkRestore" data-id="${esc(id)}" data-file="${esc(x.name)}" ${s.running ? 'disabled' : ''}>${icon('restart')}Restore</button><button class="btn sm ghost danger" data-act="bkDelete" data-id="${esc(id)}" data-file="${esc(x.name)}" ${s.running ? 'disabled' : ''}>${icon('trash')}${t('Delete')}</button></div>`).join('')}</div>`;
 }
 function bkFormHtml(s) {
   const st = s.settings, sc = st.schedule, loc = DASH.locale, parts = bkSplit(st.destination, s.volumes), weekly = sc.kind === 'weekly';
@@ -10945,6 +10945,14 @@ Object.assign(ACT, {
   bkSave,
   bkRevert() { bk.dirty = false; $('#bkForm')._html = null; drawBackups(); },
   bkFiles(b) { const id = b.dataset.id; if (!bk.open.delete(id)) bk.open.add(id); refresh(); },
+  async bkDelete(b) {
+    const id = b.dataset.id, file = b.dataset.file;
+    const name = bk.s.names?.[id] || bk.s.modules.find(m => m.id === id)?.name || id;
+    if (!await ask({title: t('Delete %1?', name), confirm: t('Delete'), danger: true})) return;
+    try { await api('backups/delete', {method: 'POST', body: {module: id, file}}); toast(t('Deleted')); }
+    catch (e) { toast(e.message, true); }
+    refresh();
+  },
   async bkRestore(b) {
     const id = b.dataset.id, name = bk.s.names?.[id] || bk.s.modules.find(m => m.id === id)?.name || id;
     const r = await ask({title: t('Restore %1?', name), danger: true, confirm: 'Restore', input: {label: 'Type the module’s name to confirm', placeholder: name},
