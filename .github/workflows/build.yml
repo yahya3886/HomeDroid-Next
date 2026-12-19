@@ -109,6 +109,7 @@ jobs:
           if [ -n "$HOMEDROID_KEYSTORE_B64" ] && [ -n "$HOMEDROID_KEYSTORE_PASSWORD" ] && [ -n "$HOMEDROID_KEY_ALIAS" ] && [ -n "$HOMEDROID_KEY_PASSWORD" ]; then
             echo "$HOMEDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
             export HOMEDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
+            trap 'rm -f "$RUNNER_TEMP/release.jks"' EXIT
             ./gradlew assembleRelease
             rm -f "$RUNNER_TEMP/release.jks"
             echo "release_ready=true" >> "$GITHUB_OUTPUT"
