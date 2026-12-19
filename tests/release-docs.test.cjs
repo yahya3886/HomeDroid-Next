@@ -133,11 +133,13 @@ test('a release is complete only with the four APKs, SHA256SUMS and the four des
   assert.equal(missingAssets({tag_name: 'v0.9.6.6-beta', assets: (await complete('v0.9.6.5-beta')).assets}).length, 8, "another version's files don't count (SHA256SUMS has the same name in every release)");
 });
 
-test('the README and the website link to exactly the files a complete release must have', async () => {
+test('the website links to exactly the files a complete release must have; the fork README links to Releases', async () => {
   const {documented, expectedAssets} = await load();
   const root = path.resolve(__dirname, '..');
   const names = expectedAssets(documented(root).name);
-  for (const file of ['README.md', 'site/index.html']) {
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  assert.match(readme, /HomeDroid-Next\\/releases/);
+  for (const file of ['site/index.html']) {
     const text = fs.readFileSync(path.join(root, file), 'utf8');
     const linked = [...text.matchAll(/releases\/download\/v[^/]+\/([^)"'\s<]+)/g)].map(m => m[1]).filter(n => !/\.mp4$/.test(n));
     for (const n of linked) assert.ok(names.includes(n), `${file} links ${n}, which release-docs doesn't wait for`);
