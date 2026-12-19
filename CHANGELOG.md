@@ -9,10 +9,20 @@ recorded at the top of the file and in the [HomeDroid Next releases](https://git
 
 ### Unreleased
 
-- HomeDroid Next uses its own version sequence, starting from the upstream 2.0.1 baseline.
-- IPCam photos, videos and audio captures can be deleted individually from the web dashboard.
-- Backup Manager lets users manually delete selected backup archives after confirmation.
-- Updated project documentation and resource estimates.
+_No unreleased changes._
+
+### 2.0.1-2
+
+> **One-time reinstall required:** This release introduces HomeDroid Next's permanent release-signing key. Earlier HomeDroid Next builds were signed with a different certificate, so Android cannot install this version as an in-place update over them. If you have an earlier build installed, back up any app data you need, uninstall the earlier HomeDroid Next app, then install 2.0.1-2. This is a one-time migration for this release only; future releases will use the same signing key and should update normally.
+
+- IPCam dashboard: delete completed photo, video and audio captures individually.
+- Backup Manager: manually delete selected backup archives after confirmation.
+- Updater: check HomeDroid Next's own releases and support both legacy and current APK asset names.
+- MacroPads: localize the app title across the supported app languages.
+- Release builds: use the project's permanent release-signing key.
+- Updated project, contribution and localization documentation, including the Turkish README.
+
+See the [2.0.1-2 release notes](docs/releases/v2.0.1-2.md).
 
 ## Inherited upstream history
 
