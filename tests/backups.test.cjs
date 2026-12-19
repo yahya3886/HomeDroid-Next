@@ -33,7 +33,7 @@ test('markers are present and the page is wired into the dashboard', () => {
   assert.match(html, /<a title="Backups" href="#backups" data-tab="backups">/);
   assert.match(html, /<section data-view="backups" class="hidden">/);
   for (const id of ['bkHead', 'bkJob', 'bkForm', 'bkResults', 'bkHow']) assert.ok(html.includes(`id="${id}"`), id);
-  for (const act of ['bkSave', 'bkRevert', 'bkRun', 'bkFiles', 'bkRestore']) { assert.ok(html.includes(`data-act="${act}"`), act); assert.match(pageCode, new RegExp(`\\b${act}\\b`), act); }
+  for (const act of ['bkSave', 'bkRevert', 'bkRun', 'bkFiles', 'bkRestore', 'bkDelete']) { assert.ok(html.includes(`data-act="${act}"`), act); assert.match(pageCode, new RegExp(`\\b${act}\\b`), act); }
   assert.ok(html.includes("registerPage('backups', renderBackups, 4000);"));
   assert.ok(html.includes('<symbol id="i-archive"'));
   assert.ok(html.includes("'#jobBox, #depJob, #bkJob'"), 'the job log can be folded here');
@@ -244,14 +244,28 @@ test('a module lists its backup files with Restore, and shows the last restore',
   const r = p.nodes['#bkResults'].innerHTML;
   assert.ok(p.calls.some(c => c[0] === 'backups/files?module=jellyfin'));
   assert.equal((r.match(/data-act="bkRestore"/g) || []).length, 2);
+  assert.equal((r.match(/data-act="bkDelete"/g) || []).length, 2);
   assert.match(r, /data-file="jellyfin-20261216T033000Z\.hdmove"/); assert.match(r, /Before a restore/); assert.match(r, /Hide backups/);
   assert.match(r, /class="hint mono ellipsis" dir="ltr" translate="no">jellyfin-20261216T033000Z\.hdmove/);
   const busy = page('en', {running: true}); busy.ACT.bkFiles({dataset: {id: 'jellyfin'}}); await busy.P.renderBackups();
   assert.equal((busy.nodes['#bkResults'].innerHTML.match(/data-act="bkRestore"[^>]*disabled/g) || []).length, 2);
+  assert.equal((busy.nodes['#bkResults'].innerHTML.match(/data-act="bkDelete"[^>]*disabled/g) || []).length, 2);
   const empty = page('en', {files: []}); empty.ACT.bkFiles({dataset: {id: 'jellyfin'}}); await empty.P.renderBackups();
   assert.match(empty.nodes['#bkResults'].innerHTML, /No backup files found/);
   p.ACT.bkFiles({dataset: {id: 'jellyfin'}}); await p.P.renderBackups();
   assert.doesNotMatch(p.nodes['#bkResults'].innerHTML, /data-act="bkRestore"/, 'hidden again');
+});
+
+test('Delete asks for confirmation and only sends the selected module backup', async () => {
+  const p = page('en'); await p.P.renderBackups();
+  const b = {dataset: {id: 'jellyfin', file: 'jellyfin-20261216T033000Z.hdmove'}};
+  await p.ACT.bkDelete(b);
+  assert.equal(p.asks.length, 1); assert.equal(p.asks[0].danger, true); assert.equal(p.asks[0].title, 'Delete Jellyfin?');
+  assert.ok(!p.calls.some(c => c[0] === 'backups/delete'), 'cancelled: nothing sent');
+  p.box.answer = true;
+  await p.ACT.bkDelete(b);
+  assert.deepEqual(plain(p.calls.findLast(c => c[0] === 'backups/delete')), ['backups/delete', 'POST', {module: 'jellyfin', file: 'jellyfin-20261216T033000Z.hdmove'}]);
+  assert.deepEqual(p.toasts.at(-1), ['Deleted', false]);
 });
 
 test('Restore asks for the typed module name first, then starts the job', async () => {
