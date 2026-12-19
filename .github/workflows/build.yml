@@ -95,3 +95,48 @@ jobs:
         with:
           name: homedroid-apks
           path: app/build/outputs/apk/release/*.apk
+
+  release:
+    name: Publish latest GitHub Release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, apk]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: homedroid-apks
+          path: dist
+
+      - name: Prepare version and release notes
+        id: release
+        shell: bash
+        run: |
+          version="$(sed -n 's/^[[:space:]]*versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -n1)"
+          test -n "$version"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          {
+            echo "## HomeDroid Next $version"
+            echo
+            awk '/^## Unreleased/{show=1; next} /^## /{if(show) exit} show' CHANGELOG.md
+            echo
+            echo "Built from commit $GITHUB_SHA."
+          } > dist/RELEASE_NOTES.md
+          ls -lh dist/*.apk
+
+      - name: Publish or update latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.apk --clobber
+            gh release edit "$TAG" --title "HomeDroid Next ${TAG#v}" --notes-file dist/RELEASE_NOTES.md --latest
+          else
+            gh release create "$TAG" dist/*.apk --title "HomeDroid Next ${TAG#v}" --notes-file dist/RELEASE_NOTES.md --latest
+          fi
