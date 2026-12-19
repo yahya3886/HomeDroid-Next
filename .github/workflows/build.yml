@@ -97,7 +97,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: ./gradlew assembleRelease
 
-      - name: Build APKs
+      - name: Build signed APKs (with debug-signed CI fallback)
         id: apk-build
         if: github.event_name != 'pull_request'
         env:
@@ -114,7 +114,7 @@ jobs:
             rm -f "$RUNNER_TEMP/release.jks"
             echo "release_ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Release signing secrets are not configured; building debug-signed APKs for CI only. No GitHub Release will be published."
+            echo "::warning::release signing secrets are missing or incomplete; building debug-signed APKs for CI only. No GitHub Release will be published."
             ./gradlew assembleRelease
             echo "release_ready=false" >> "$GITHUB_OUTPUT"
           fi
