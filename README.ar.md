@@ -10,7 +10,7 @@
   **حوّل هاتف Android القديم إلى خادم منزلي تستضيفه بنفسك.**
 </p>
 
-**[English](README.md) · [العربية](README.ar.md) · [繁體中文（台灣）](README.zh-TW.md)**
+**[English](README.md) · [العربية](README.ar.md) · [繁體中文（台灣）](README.zh-TW.md) · [Türkçe](README.tr.md)**
 
 HomeDroid Next هو إصدار مجتمعي متفرع من مشروع [Homedroid الأصلي](https://github.com/sudiptacmd/homedroid)، الذي أنشأه [Sudipta Goswami](https://github.com/sudiptacmd). يتيح لك استخدام هاتف Android غير مستعمل كخادم منزلي صغير، وإدارة الخدمات من خلال لوحة تحكم ويب. هذا المشروع امتداد مجتمعي للمشروع الأصلي، وليس المشروع الأصلي نفسه.
 
