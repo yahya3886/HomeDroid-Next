@@ -45,6 +45,24 @@ class CameraPolicyTest {
         assertEquals(listOf("300-c.mp4"), dir.list()!!.toList())
     }
 
+    @Test fun deletingCapturesAcceptsOnlyCompletedFilesInsideTheCaptureLibrary() {
+        val dir = temp.newFolder()
+        val name = "1790000000000-550e8400-e29b-41d4-a716-446655440000.jpg"
+        val completed = File(dir, name).apply { writeText("photo") }
+        val partial = File(dir, "$name.partial").apply { writeText("in progress") }
+        val outside = File(temp.root, "outside.jpg").apply { writeText("keep") }
+        val store = CaptureStore(dir) { 1024 }
+
+        assertTrue(store.delete(name))
+        assertFalse(completed.exists())
+        assertFalse(store.delete(partial.name))
+        assertTrue(partial.exists())
+        assertFalse(store.delete("../outside.jpg"))
+        assertFalse(store.delete("outside.jpg"))
+        assertFalse(store.delete("1790000000000-550e8400-e29b-41d4-a716-446655440000.txt"))
+        assertTrue(outside.exists())
+    }
+
     @Test fun brightnessChangeAndSingleNoisyFrameDoNotTriggerMotion() {
         val detector = MotionDetector()
         assertFalse(detector.changed(IntArray(100) { 80 }, 10))
