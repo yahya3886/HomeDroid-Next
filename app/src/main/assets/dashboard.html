@@ -6800,7 +6800,7 @@ const ACT = {
   async deleteCapture(b) {
     const name = b.dataset.name;
     if (!await ask({title: 'Delete this capture?', text: 'This permanently deletes the selected photo, video or audio file from its phone.', confirm: 'Delete', danger: true})) return;
-    const match = b.dataset.base?.match(/\/api\/nodes\/([^/]+)\/\/);
+    const match = b.dataset.base?.match(/\/api\/nodes\/([^/]+)\//);
     const at = match ? decodeURIComponent(match[1]) : undefined;
     try {
       await api('camera/files/delete', {method: 'POST', at, body: {name}});
