@@ -131,7 +131,7 @@ jobs:
           # Publish the filenames expected by Updater.kt and include hashes so unattended
           # updates can verify the exact APK before Android installs it.
           for apk in dist/app-*-release.apk; do
-            abi=$(basename "$apk" | sed -E 's/^app-(.*)-release\\.apk$/\\1/')
+            abi=$(basename "$apk" | sed -E 's/^app-(.*)-release\.apk$/\1/')
             mv "$apk" "dist/homedroid-$version-$abi.apk"
           done
           (cd dist && sha256sum homedroid-*.apk > SHA256SUMS)
