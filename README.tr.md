@@ -24,7 +24,6 @@ HomeDroid Next'in ilk sürüm serisi, upstream Homedroid 2.0.1 temel alınarak *
 
 - **IPCam kayıt yönetimi:** Kontrol panelinden çekilmiş fotoğraf, video ve ses dosyalarını onay adımıyla tek tek silme.
 - **Yedekleme yönetimi:** Backup Manager üzerinden seçilen yedek arşivlerini onaydan sonra elle silme.
-- **Node-RED modülü:** Kullanılabilir kendi kendine barındırılan hizmetlere Node-RED eklenmesi.
 - **Proje belgeleri:** Hizmetlerin bellek/CPU tahminleri ve HomeDroid Next'e özgü proje bilgilerinin eklenmesi.
 
 ## Özellikler
