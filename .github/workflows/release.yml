@@ -67,6 +67,7 @@ jobs:
           test -n "$HOMEDROID_KEYSTORE_B64" || { echo "signing secrets are missing" >&2; exit 1; }
           echo "$HOMEDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
           export HOMEDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$RUNNER_TEMP/release.jks"' EXIT
           ./gradlew --no-daemon testDebugUnitTest lintDebug assembleRelease
           rm -f "$RUNNER_TEMP/release.jks"
 
