@@ -29,6 +29,35 @@ class UpdaterCoreTest {
         assertThrows(IOException::class.java) { UpdaterCore.verify(apk, "a.apk", mapOf("b.apk" to hello)) }
     }
 
+    @Test fun selectsTheExactAbiFromCurrentAndLegacyReleaseNames() {
+        val current = listOf(
+            "homedroid-2.0.1-1-arm64-v8a.apk",
+            "homedroid-2.0.1-1-armeabi-v7a.apk",
+            "homedroid-2.0.1-1-x86_64.apk",
+            "homedroid-2.0.1-1-universal.apk",
+        )
+        assertEquals(current[0], UpdaterCore.selectApkAsset(current, "arm64-v8a"))
+        assertEquals(current[1], UpdaterCore.selectApkAsset(current, "armeabi-v7a"))
+        assertEquals(current[2], UpdaterCore.selectApkAsset(current, "x86_64"))
+
+        val legacy = listOf(
+            "app-arm64-v8a-release.apk",
+            "app-armeabi-v7a-release.apk",
+            "app-universal-release.apk",
+            "app-x86_64-release.apk",
+        )
+        assertEquals(legacy[0], UpdaterCore.selectApkAsset(legacy, "arm64-v8a"))
+        assertEquals(legacy[1], UpdaterCore.selectApkAsset(legacy, "armeabi-v7a"))
+        assertEquals(legacy[3], UpdaterCore.selectApkAsset(legacy, "x86_64"))
+    }
+
+    @Test fun usesUniversalOnlyWhenAnExactAbiIsUnavailableAndNeverGuesses() {
+        val names = listOf("app-arm64-v8a-release.apk", "app-universal-release.apk")
+        assertEquals("app-universal-release.apk", UpdaterCore.selectApkAsset(names, "armeabi-v7a"))
+        assertNull(UpdaterCore.selectApkAsset(listOf("app-arm64-v8a-release.apk"), "x86_64"))
+        assertNull(UpdaterCore.selectApkAsset(names, "mips"))
+    }
+
     @Test fun refusesDownloadsOverTheCap() {
         UpdaterCore.checkSize(-1, 0)
         UpdaterCore.checkSize(UpdaterCore.MAX_APK_BYTES, UpdaterCore.MAX_APK_BYTES)
