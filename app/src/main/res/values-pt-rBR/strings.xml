@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Homedroid</string>
+    <string name="app_name">HomeDroid Next</string>
     <string name="start">Iniciar servidor</string>
     <string name="stop">Parar servidor</string>
     <string name="apps">Apps (Jellyfin, Home Assistant…)</string>
@@ -46,7 +46,7 @@
     <string name="label_apps">Apps</string>
     <string name="label_settings">Configurações</string>
     <string name="label_dashboard">Painel de controle</string>
-    <string name="label_lock">Homedroid</string>
+    <string name="label_lock">HomeDroid Next</string>
     <string name="label_dock">Dock</string>
 
     <string name="home_warm_title">Seu celular está quente</string>
