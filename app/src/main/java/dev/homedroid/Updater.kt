@@ -127,8 +127,9 @@ object Updater {
             val assets = rel.getJSONArray("assets")
             val apks = (0 until assets.length()).map { assets.getJSONObject(it) }.filter { it.getString("name").endsWith(".apk") }
             val abi = when (Oci.archFor(Paths(ctx).libDir)) { "arm64" -> "arm64-v8a"; "arm" -> "armeabi-v7a"; else -> "x86_64" }
-            val apk = apks.firstOrNull { it.getString("name").endsWith("-$abi.apk") }
-                ?: apks.firstOrNull { it.getString("name").endsWith("-universal.apk") } ?: apks.firstOrNull()
+            val apkName = UpdaterCore.selectApkAsset(apks.map { it.getString("name") }, abi)
+                ?: throw IOException("no APK for this phone's ABI ($abi) or a universal APK")
+            val apk = apks.first { it.getString("name") == apkName }
             latest = JSONObject()
                 .put("version", rel.getString("tag_name").removePrefix("v"))
                 .put("name", rel.optString("name"))
