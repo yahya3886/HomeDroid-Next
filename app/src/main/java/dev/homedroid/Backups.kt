@@ -327,7 +327,7 @@ class Backups(context: Context) {
                 if (!file.delete()) return Response.error(500, "Could not delete that backup")
                 Response.json(JSONObject().put("deleted", true))
             }
-            r.method == "POST" && seg == listOf("restore") {
+            r.method == "POST" && seg == listOf("restore") -> {
                 val o = r.json()
                 val module = o.optString("module"); val name = o.optString("file")
                 val app = Apps(ctx, Paths(ctx)).catalog.firstOrNull { it.id == module } ?: return Response.error(404, "There is no module called $module")
