@@ -12,7 +12,6 @@ recorded at the top of the file and in the [HomeDroid Next releases](https://git
 - HomeDroid Next uses its own version sequence, starting from the upstream 2.0.1 baseline.
 - IPCam photos, videos and audio captures can be deleted individually from the web dashboard.
 - Backup Manager lets users manually delete selected backup archives after confirmation.
-- Added the Node-RED module.
 - Updated project documentation and resource estimates.
 
 ## Inherited upstream history

@@ -14,7 +14,7 @@ concurrency:
 
 env:
   NDK_VERSION: 30.0.16248370
-  ABIS: arm64-v8a armeabi-v7a
+  ABIS: arm64-v8a armeabi-v7a x86_64
 
 jobs:
   # Tests and lint need no native binaries, so they run beside the APK build.
@@ -124,7 +124,7 @@ jobs:
           {
             echo "## HomeDroid Next $version"
             echo
-            awk '/^## Unreleased/{show=1; next} /^## /{if(show) exit} show' CHANGELOG.md
+            awk '/^### Unreleased$/{show=1; next} /^## [^#]/{if(show) exit} show' CHANGELOG.md
             echo
             echo "Built from commit $GITHUB_SHA."
           } > dist/RELEASE_NOTES.md
