@@ -51,6 +51,7 @@
     <string name="label_apps">應用程式</string>
     <string name="label_settings">設定</string>
     <string name="label_dashboard">控制台</string>
+    <string name="label_macropads">巨集面板</string>
     <string name="label_lock">HomeDroid Next</string>
     <string name="label_dock">Dock</string>
 
