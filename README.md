@@ -38,6 +38,18 @@ Have an unused Android phone? HomeDroid Next helps turn it into a small, self-ho
 
 The project is designed to make practical server tools accessible on Android. It does not require a rooted phone, a separate Linux installation, or a desktop computer running around the clock.
 
+## What's new in HomeDroid Next
+
+HomeDroid Next is a community-maintained continuation of the upstream Homedroid project. The first Next release line starts at **2.0.1-1** and adds the following changes on top of the upstream 2.0.1 baseline:
+
+- **IPCam capture management:** delete individual captured photos, videos and audio files from the web dashboard, with a confirmation step.
+- **Backup management:** manually delete selected backup archives from Backup Manager after confirmation.
+- **Node-RED module:** add Node-RED to the available self-hosted services.
+- **Automated APK delivery:** successful builds from the `main` branch are prepared for publication as GitHub Releases, with APK files attached.
+- **Project documentation:** add service memory/CPU estimates and Next-specific project and release information.
+
+These are the Next-specific changes currently recorded in the changelog. More changes will be listed here as they are added.
+
 ## Features
 
 - **Web dashboard** — manage services, files, settings, server status, and updates from a browser.
