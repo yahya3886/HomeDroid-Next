@@ -169,7 +169,7 @@ jobs:
           {
             echo "## HomeDroid Next $version"
             echo
-            awk '/^### Unreleased$/{show=1; next} /^## [^#]/{if(show) exit} show' CHANGELOG.md
+            awk -v version="$version" '$0 == "### " version {show=1; next} /^### / {if(show) exit} /^## / {if(show) exit} show' CHANGELOG.md
             echo
             echo "Built from commit $GITHUB_SHA."
           } > dist/RELEASE_NOTES.md
