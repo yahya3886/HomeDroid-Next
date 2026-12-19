@@ -23,6 +23,13 @@ object UpdaterCore {
         return out
     }
 
+    /** Selects a matching APK, accepting both current and legacy GitHub release asset names. */
+    fun selectApkAsset(names: List<String>, abi: String): String? {
+        if (abi !in setOf("arm64-v8a", "armeabi-v7a", "x86_64")) return null
+        return names.firstOrNull { it.endsWith("-$abi.apk") || it.endsWith("-$abi-release.apk") }
+            ?: names.firstOrNull { it.endsWith("-universal.apk") || it.endsWith("-universal-release.apk") }
+    }
+
     /** Throws if a download of [declared] bytes (-1 unknown) or [received] bytes so far is over the cap. */
     fun checkSize(declared: Long, received: Long, max: Long = MAX_APK_BYTES) {
         if (declared > max || received > max) throw IOException("The update is larger than ${max shr 20} MB; not downloading it")
