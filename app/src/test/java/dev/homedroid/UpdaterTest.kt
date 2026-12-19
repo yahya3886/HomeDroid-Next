@@ -32,9 +32,8 @@ class UpdaterTest {
         assertFalse(Updater.newer("2.0.1-1", "2.0.1-2"))
         assertTrue(Updater.newer("2.0.1", "2.0.1-1"))
     }
-}
-
     @Test fun picksTheHighestSequentialNextRelease() {
         val list = JSONArray().put(release("v2.0.1-1")).put(release("v2.0.1-2"))
         assertEquals("v2.0.1-2", Updater.newest(list)?.getString("tag_name"))
     }
+}
