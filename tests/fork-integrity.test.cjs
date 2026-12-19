@@ -36,4 +36,6 @@ test('the app updater targets this fork and release assets match its ABI and che
   assert.ok(updater.includes('private const val REPO = "yahya3886/HomeDroid-Next"'));
   assert.ok(workflow.includes('homedroid-$version-$abi.apk'));
   assert.ok(workflow.includes('sha256sum homedroid-*.apk > SHA256SUMS'));
+  assert.ok(workflow.includes('gh release upload "$TAG" dist/*.apk dist/SHA256SUMS --clobber'));
+  assert.ok(workflow.includes('gh release create "$TAG" dist/*.apk dist/SHA256SUMS --title'));
 });
