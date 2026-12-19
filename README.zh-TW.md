@@ -33,7 +33,6 @@ HomeDroid Next 是由社群維護的 [Homedroid](https://github.com/sudiptacmd/h
 
 - 可從控制台刪除 IPCam 拍攝完成的照片、影片與音訊檔案。
 - 可在確認後，從 Backup Manager 手動刪除指定備份檔案。
-- 新增 Node-RED 模組。
 - 更新專案文件與資源使用量估算。
 
 ## 系統需求
