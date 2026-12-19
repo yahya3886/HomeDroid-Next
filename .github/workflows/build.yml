@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 # A newer push to the same PR supersedes the running build; main keeps every run.
+# Actions was re-enabled; this commit also serves as a fresh main-branch trigger.
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
