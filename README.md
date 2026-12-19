@@ -114,6 +114,50 @@ You can also download APK artifacts from successful [GitHub Actions builds](http
 
 For signing a release with your own key, copy `keystore.properties.example` to `keystore.properties` and fill in your signing details. Never commit your keystore or passwords.
 
+## Resource estimates
+
+Typical idle or light-use memory estimates; actual use depends on workload and device. CPU describes expected load while the service is busy.
+
+| Service | Memory | CPU while busy |
+|---|---:|---|
+| `ssh` | about 10 MB | low |
+| `web` | 40–60 MB | low |
+| `tunnel` | 30–60 MB | low |
+| `tailscale` | 40–80 MB | medium |
+| `camera` | 50–120 MB | medium |
+| `ai` | model size + 0.3–1 GB | high |
+| `wol` | under 1 MB | low |
+| `ir` | under 1 MB | low |
+| `battery` | under 1 MB | low |
+| `repeater` | 10–30 MB | medium |
+| `network` | about 5 MB | low |
+| `jellyfin` | 200–450 MB | high |
+| `audiobookshelf` | 115–125 MB | low |
+| `qbittorrent` | 40–150 MB | medium |
+| `aria2` | 10–30 MB | low |
+| `prowlarr` | 150–200 MB | low |
+| `solver` | 20–40 MB idle, 100–250 MB while checking | medium |
+| `radarr` | 180–300 MB | low |
+| `sonarr` | 200–300 MB | low |
+| `seerr` | 190–300 MB | low |
+| `homeassistant` | 300–500 MB | medium |
+| `mosquitto` | 5–15 MB | low |
+| `immich` | 0.8–1.5 GB | high |
+| `adguard` | 40–100 MB | low |
+| `stalwart` | 80–200 MB | low |
+| `syncthing` | 40–150 MB | medium |
+| `vaultwarden` | 30–90 MB | low |
+| `minecraft` | up to 1 GB heap + Java overhead | high |
+| `filex` | 70–200 MB | medium |
+| `n8n` | 400–650 MB | medium |
+| `node-red` | 110–150 MB | low |
+| `romm` | 450–800 MB | medium |
+| `fireshare` | 200–400 MB | medium |
+| `opentubex-sync` | 20–40 MB | low |
+| `ytptube` | 135–400 MB | medium |
+| `opencode` | 340–600 MB | medium |
+| `brightbean` | 220–450 MB | medium |
+
 ## Security and privacy
 
 - The app is designed to work without root for its core features.
