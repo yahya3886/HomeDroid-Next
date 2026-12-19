@@ -30,7 +30,7 @@
   <a href="#credits-and-license">Credits</a>
 </p>
 
-**Translations:** [العربية](README.ar.md) · [繁體中文（台灣）](README.zh-TW.md)
+**Translations:** [العربية](README.ar.md) · [繁體中文（台灣）](README.zh-TW.md) · [Türkçe](README.tr.md)
 
 > **About this project:** HomeDroid Next is a community-maintained fork of [Homedroid](https://github.com/sudiptacmd/homedroid), originally created by [Sudipta Goswami](https://github.com/sudiptacmd). It builds on the upstream project; see [Credits and license](#credits-and-license).
 
