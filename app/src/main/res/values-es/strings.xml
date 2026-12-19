@@ -51,6 +51,7 @@
     <string name="label_apps">Apps</string>
     <string name="label_settings">Ajustes</string>
     <string name="label_dashboard">Panel de control</string>
+    <string name="label_macropads">Paneles de macros</string>
     <string name="label_lock">HomeDroid Next</string>
     <string name="label_dock">Dock</string>
 
