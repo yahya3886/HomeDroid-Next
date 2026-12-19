@@ -134,6 +134,7 @@ test('saved captures can be previewed in the page before downloading', async () 
   assert.equal((markup.match(/data-act="previewCapture"/g) || []).length, 2);
   assert.match(markup, /1790000000000-ab\.jpg\?inline=1/);
   assert.match(markup, /download/);
+  assert.equal((markup.match(/data-act="deleteCapture"/g) || []).length, 2);
 });
 test('a capture taken from the page is offered for preview', async () => {
   const t = setup(); await t.run('renderCamera()');
@@ -141,6 +142,7 @@ test('a capture taken from the page is offered for preview', async () => {
   t.state({files: [{name: '1790000000002-ef.jpg', bytes: 10}]}); await t.run('renderCamera()');
   assert.match(t.element('#captureNotice').innerHTML, /Photo saved/);
   assert.match(t.element('#captureNotice').innerHTML, /data-name="1790000000002-ef.jpg"/);
+  assert.match(t.element('#captureNotice').innerHTML, /data-act="deleteCapture"/);
 });
 test('each camera offers a live view', async () => {
   const t = setup(); await t.run('renderCamera()');
