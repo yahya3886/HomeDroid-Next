@@ -312,7 +312,22 @@ class Backups(context: Context) {
                 val dir = try { BackupsCore.backupDir(destinationFor(dest), module) } catch (e: IOException) { return Response.error(409, e.message ?: "The destination isn't available") }
                 Response.json(JSONObject().put("files", JSONArray(BackupsCore.list(dir, module).map { it.toJson() })))
             }
-            r.method == "POST" && seg == listOf("restore") -> {
+            r.method == "POST" && seg == listOf("delete") -> {
+                val o = r.json()
+                val module = o.optString("module")
+                val name = o.optString("file")
+                if (!BackupsCore.validModuleId(module)) return Response.error(400, "Pick a module")
+                if (Jobs.running || running) return Response.error(409, "Another job is running; wait for it to finish")
+                val dest = state().settings.destination
+                if (dest.isEmpty()) return Response.error(400, "Pick where the backups are kept first")
+                val dir = try { BackupsCore.backupDir(destinationFor(dest), module) }
+                    catch (e: IOException) { return Response.error(409, e.message ?: "The destination isn't available") }
+                val file = BackupsCore.restoreSource(dir, module, name)
+                    ?: return Response.error(404, "That backup isn't in the backup folder")
+                if (!file.delete()) return Response.error(500, "Could not delete that backup")
+                Response.json(JSONObject().put("deleted", true))
+            }
+            r.method == "POST" && seg == listOf("restore") {
                 val o = r.json()
                 val module = o.optString("module"); val name = o.optString("file")
                 val app = Apps(ctx, Paths(ctx)).catalog.firstOrNull { it.id == module } ?: return Response.error(404, "There is no module called $module")
