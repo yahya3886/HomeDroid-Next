@@ -1,9 +1,8 @@
 name: Release
 
-# Push a tag like v0.4.1-beta to build signed APKs and publish them as a GitHub release.
+# Automatic releases are published by build.yml after a successful main-branch APK build.
+# Keep manual rebuilds available for maintainers.
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
