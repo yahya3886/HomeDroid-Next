@@ -102,7 +102,11 @@ object UpdaterCore {
     /** What the dashboard shows while Android waits for a tap: "silent-declined" when the user asked for no prompt and Android wants one anyway. */
     fun confirmReason(silentRequested: Boolean) = if (silentRequested) "silent-declined" else "manual"
 
-    /** "0.8.10" > "0.8.9"; a pre-release suffix only breaks ties. */
+    /**
+     * Compares dotted versions and their suffixes. A plain release beats a pre-release;
+     * numeric suffixes are also used by HomeDroid Next for sequential fork releases
+     * (for example, 2.0.1-2 is newer than 2.0.1-1).
+     */
     fun newer(a: String, b: String): Boolean {
         fun parts(v: String) = v.substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
         val (x, y) = parts(a) to parts(b)
@@ -110,7 +114,13 @@ object UpdaterCore {
             val d = x.getOrElse(i) { 0 } - y.getOrElse(i) { 0 }
             if (d != 0) return d > 0
         }
-        return '-' in b && '-' !in a
+        val suffixA = a.substringAfter('-', "")
+        val suffixB = b.substringAfter('-', "")
+        if (suffixA.isEmpty()) return suffixB.isNotEmpty()
+        if (suffixB.isEmpty()) return false
+        val numberA = suffixA.toLongOrNull()
+        val numberB = suffixB.toLongOrNull()
+        return numberA != null && numberB != null && numberA > numberB
     }
 
     private val LINE = Regex("([0-9a-fA-F]{64}) [ *]?([^/\\\\ ][^/\\\\]*)")
