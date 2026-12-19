@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Homedroid</string>
+    <string name="app_name">HomeDroid Next</string>
     <!-- Kept for older layouts; the live screens use the keys below. -->
     <string name="start">啟動伺服器</string>
     <string name="stop">停止伺服器</string>
@@ -51,7 +51,7 @@
     <string name="label_apps">應用程式</string>
     <string name="label_settings">設定</string>
     <string name="label_dashboard">控制台</string>
-    <string name="label_lock">Homedroid</string>
+    <string name="label_lock">HomeDroid Next</string>
     <string name="label_dock">Dock</string>
 
     <!-- Overview (landing screen). -->
