@@ -140,3 +140,4 @@ jobs:
           else
             gh release create "$TAG" dist/*.apk --title "HomeDroid Next ${TAG#v}" --notes-file dist/RELEASE_NOTES.md --latest
           fi
+
