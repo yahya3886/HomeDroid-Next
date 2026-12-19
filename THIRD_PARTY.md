@@ -1,8 +1,9 @@
 # Third-party components
 
-The Homedroid APK contains binaries built from these projects by the scripts in `native/`.
-Their source code is available from the upstream projects below; Homedroid's modifications
-are the patch files in `native/patches/`.
+HomeDroid Next is a community-maintained fork of Homedroid. The APK contains bundled
+components built from the projects listed below by scripts in `native/`. Their source code
+is available from the respective upstream projects; applicable modifications are recorded
+as patch files in `native/patches/`. Components downloaded at runtime are listed separately.
 
 | Component | Version | License | Source |
 |-----------|---------|---------|--------|
