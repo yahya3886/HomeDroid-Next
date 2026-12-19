@@ -44,6 +44,8 @@ jobs:
 
   apk:
     runs-on: ubuntu-latest
+    outputs:
+      release_ready: ${{ steps.apk-build.outputs.release_ready }}
     steps:
       - uses: actions/checkout@v4
 
@@ -95,7 +97,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: ./gradlew assembleRelease
 
-      - name: Build signed APKs
+      - name: Build APKs
+        id: apk-build
         if: github.event_name != 'pull_request'
         env:
           HOMEDROID_KEYSTORE_B64: ${{ secrets.HOMEDROID_KEYSTORE_B64 }}
@@ -103,22 +106,37 @@ jobs:
           HOMEDROID_KEY_ALIAS: ${{ secrets.HOMEDROID_KEY_ALIAS }}
           HOMEDROID_KEY_PASSWORD: ${{ secrets.HOMEDROID_KEY_PASSWORD }}
         run: |
-          test -n "$HOMEDROID_KEYSTORE_B64" || { echo "release signing secrets are missing" >&2; exit 1; }
-          test -n "$HOMEDROID_KEYSTORE_PASSWORD" && test -n "$HOMEDROID_KEY_ALIAS" && test -n "$HOMEDROID_KEY_PASSWORD"
-          echo "$HOMEDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          export HOMEDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
-          ./gradlew assembleRelease
-          rm -f "$RUNNER_TEMP/release.jks"
+          if [ -n "$HOMEDROID_KEYSTORE_B64" ] && [ -n "$HOMEDROID_KEYSTORE_PASSWORD" ] && [ -n "$HOMEDROID_KEY_ALIAS" ] && [ -n "$HOMEDROID_KEY_PASSWORD" ]; then
+            echo "$HOMEDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export HOMEDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
+            ./gradlew assembleRelease
+            rm -f "$RUNNER_TEMP/release.jks"
+            echo "release_ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Release signing secrets are not configured; building debug-signed APKs for CI only. No GitHub Release will be published."
+            ./gradlew assembleRelease
+            echo "release_ready=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/upload-artifact@v4
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.apk-build.outputs.release_ready == 'true'
+        with:
+          name: homedroid-apks
+          path: app/build/outputs/apk/release/*.apk
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && steps.apk-build.outputs.release_ready != 'true'
+        with:
+          name: homedroid-debug-apks
+          path: app/build/outputs/apk/release/*.apk
+
         with:
           name: homedroid-apks
           path: app/build/outputs/apk/release/*.apk
 
   release:
     name: Publish latest GitHub Release
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.apk.outputs.release_ready == 'true'
     needs: [checks, apk]
     runs-on: ubuntu-latest
     permissions:
