@@ -42,10 +42,15 @@ export function parseVersion(raw) {
   return {name: m[1] + (m[2] || ''), number: m[1], suffix: m[2] || ''};
 }
 
-/** Version code: the first three parts times 10 plus the fourth (0.9.6.5 = 9065, 0.9.7 = 9070). */
-export function versionCode(number) {
-  const [a, b, c = 0, d = 0] = number.split('.').map(Number);
-  return ((a * 1000 + b * 100 + c) * 10) + d;
+/**
+ * Version code: the first three parts times 10 plus the fourth. For a three-part
+ * HomeDroid Next version, a numeric suffix is the sequence number (2.0.1-2 = 20012).
+ */
+export function versionCode(number, suffix = '') {
+  const parts = number.split('.').map(Number);
+  const [a, b, c = 0, d = 0] = parts;
+  const serial = parts.length === 3 && /^-\\d+$/.test(suffix) ? Number(suffix.slice(1)) : d;
+  return ((a * 1000 + b * 100 + c) * 10) + serial;
 }
 
 /** Whether version number [a] is newer than [b]. */
@@ -135,7 +140,7 @@ export function rewrite(file, text, from, to, date) {
 
 /** app/build.gradle.kts with versionName and versionCode set for [v]. */
 export function rewriteGradle(text, v) {
-  const code = versionCode(v.number);
+  const code = versionCode(v.number, v.suffix);
   return text
     .replace(/versionName = "[^"]*"/, `versionName = "${v.name}"`)
     .replace(/versionCode = \d+/, `versionCode = ${code}`)

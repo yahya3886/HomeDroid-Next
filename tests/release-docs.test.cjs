@@ -51,6 +51,8 @@ test('versions parse with or without the tag prefix and codes follow the times-t
   assert.equal(versionCode('0.9.6.5'), 9065);
   assert.equal(versionCode('0.9.7'), 9070);
   assert.equal(versionCode('0.9.6.1'), 9061);
+  assert.equal(versionCode('2.0.1', '-1'), 20011);
+  assert.equal(versionCode('2.0.1', '-2'), 20012);
   assert.equal(newer('0.9.6.10', '0.9.6.9'), true);
   assert.equal(newer('0.9.7', '0.9.6.5'), true);
   assert.equal(newer('0.9.6.5', '0.9.6.5'), false);
