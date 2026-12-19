@@ -130,10 +130,6 @@ jobs:
           name: homedroid-debug-apks
           path: app/build/outputs/apk/release/*.apk
 
-        with:
-          name: homedroid-apks
-          path: app/build/outputs/apk/release/*.apk
-
   release:
     name: Publish latest GitHub Release
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.apk.outputs.release_ready == 'true'
