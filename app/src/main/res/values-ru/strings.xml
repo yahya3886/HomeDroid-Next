@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Homedroid</string>
+    <string name="app_name">HomeDroid Next</string>
     <!-- Kept for older layouts; the live screens use the keys below. -->
     <string name="start">Запустить сервер</string>
     <string name="stop">Остановить сервер</string>
@@ -51,7 +51,7 @@
     <string name="label_apps">Приложения</string>
     <string name="label_settings">Настройки</string>
     <string name="label_dashboard">Панель управления</string>
-    <string name="label_lock">Homedroid</string>
+    <string name="label_lock">HomeDroid Next</string>
     <string name="label_dock">Dock</string>
 
     <!-- Overview (landing screen). -->
