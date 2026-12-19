@@ -1241,6 +1241,17 @@ class Dashboard(private val ctx: Context) {
             return service?.let { Response.json(it.audio(r.query["after"]?.toLongOrNull() ?: 0)) }
                 ?: Response.error(409, "Enable IPCam access in the phone app")
         }
+        if (r.method == "POST" && seg == listOf("files", "delete")) {
+            return try {
+                val name = r.json().getString("name")
+                val preferences = CameraPreferences(ctx)
+                val store = CaptureStore(dir) { preferences.quotaMb * 1024L * 1024 }
+                if (store.delete(name)) Response.json(JSONObject().put("deleted", true))
+                else Response.error(404, "No such completed capture")
+            } catch (e: Exception) {
+                Response.error(400, e.message ?: "Invalid capture name")
+            }
+        }
         if (r.method == "GET" && seg.size == 2 && seg[0] == "files") {
             val name = seg[1]
             if (!Regex("[0-9]+-[0-9a-f-]+\\.(jpg|mp4|wav)").matches(name)) return Response.error(404, "No such capture")
