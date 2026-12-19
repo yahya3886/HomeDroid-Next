@@ -51,6 +51,7 @@
     <string name="label_apps">التطبيقات</string>
     <string name="label_settings">الإعدادات</string>
     <string name="label_dashboard">لوحة التحكم</string>
+    <string name="label_macropads">لوحات الماكرو</string>
     <string name="label_lock">HomeDroid Next</string>
     <string name="label_dock">Dock</string>
 
