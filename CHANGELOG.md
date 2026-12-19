@@ -1,17 +1,27 @@
 # Changelog
 
-What changed in each Homedroid release, newest first. Each release also has fuller notes in
-[`docs/releases`](docs/releases) and on the [HomeDroid Next releases page](https://github.com/yahya3886/HomeDroid-Next/releases).
+This changelog combines the inherited upstream Homedroid history with changes made
+specifically in HomeDroid Next. The historical version entries describe the upstream
+Homedroid releases unless a section explicitly says otherwise. Next-specific changes are
+recorded at the top of the file and in the [HomeDroid Next releases](https://github.com/yahya3886/HomeDroid-Next/releases).
 
-## Unreleased
+## HomeDroid Next
 
-- HomeDroid Next starts its version sequence at 2.0.1-1.
+### Unreleased
+
+- HomeDroid Next uses its own version sequence, starting from the upstream 2.0.1 baseline.
 - IPCam photos, videos and audio captures can be deleted individually from the web dashboard.
-- Backup Manager lets you manually delete selected backup archives after confirmation.
-- New module: Node-RED (`nodered/node-red:5.0.10-minimal`, port 1880), with an admin login set up before the port opens and telemetry off.
+- Backup Manager lets users manually delete selected backup archives after confirmation.
+- Added the Node-RED module.
+- Updated project documentation and resource estimates.
+
+## Inherited upstream history
+
+The entries below document the original Homedroid project history and are retained for
+context. They are not a claim that every historical upstream release was published as a
+HomeDroid Next release.
 
 ## 2.0.1
-
 - Fix the web dashboard opening to a blank page in 2.0.0 (#278); a new test compiles the whole dashboard script so a clash like this fails the build.
 - Fix the app closing ("Homedroid keeps stopping") when a Tailscale, Caddy or llama.cpp helper timed out (#262).
 - Immich and Romm install and load Valkey's Lua module, which Alpine 3.25 ships separately (#253, #254 by @morrolinux).
