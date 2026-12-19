@@ -89,10 +89,29 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build APKs
+      # Pull requests from forks cannot access signing secrets; build them with the local
+      # debug key, but never publish those APKs as releases.
+      - name: Build APKs for pull requests
+        if: github.event_name == 'pull_request'
         run: ./gradlew assembleRelease
 
+      - name: Build signed APKs
+        if: github.event_name != 'pull_request'
+        env:
+          HOMEDROID_KEYSTORE_B64: ${{ secrets.HOMEDROID_KEYSTORE_B64 }}
+          HOMEDROID_KEYSTORE_PASSWORD: ${{ secrets.HOMEDROID_KEYSTORE_PASSWORD }}
+          HOMEDROID_KEY_ALIAS: ${{ secrets.HOMEDROID_KEY_ALIAS }}
+          HOMEDROID_KEY_PASSWORD: ${{ secrets.HOMEDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$HOMEDROID_KEYSTORE_B64" || { echo "release signing secrets are missing" >&2; exit 1; }
+          test -n "$HOMEDROID_KEYSTORE_PASSWORD" && test -n "$HOMEDROID_KEY_ALIAS" && test -n "$HOMEDROID_KEY_PASSWORD"
+          echo "$HOMEDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export HOMEDROID_KEYSTORE="$RUNNER_TEMP/release.jks"
+          ./gradlew assembleRelease
+          rm -f "$RUNNER_TEMP/release.jks"
+
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: homedroid-apks
           path: app/build/outputs/apk/release/*.apk
