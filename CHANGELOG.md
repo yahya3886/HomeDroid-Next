@@ -8,7 +8,6 @@ What changed in each Homedroid release, newest first. Each release also has full
 - HomeDroid Next starts its version sequence at 2.0.1-1.
 - IPCam photos, videos and audio captures can be deleted individually from the web dashboard.
 - Backup Manager lets you manually delete selected backup archives after confirmation.
-- Successful main-branch APK builds are published automatically to the latest GitHub Release.
 - New module: Node-RED (`nodered/node-red:5.0.10-minimal`, port 1880), with an admin login set up before the port opens and telemetry off.
 
 ## 2.0.1
