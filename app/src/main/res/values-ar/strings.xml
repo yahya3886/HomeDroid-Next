@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Homedroid</string>
+    <string name="app_name">HomeDroid Next</string>
     <!-- Arabic. Kept for older layouts; the live screens use the keys below. -->
     <string name="start">تشغيل الخادم</string>
     <string name="stop">إيقاف الخادم</string>
@@ -51,7 +51,7 @@
     <string name="label_apps">التطبيقات</string>
     <string name="label_settings">الإعدادات</string>
     <string name="label_dashboard">لوحة التحكم</string>
-    <string name="label_lock">Homedroid</string>
+    <string name="label_lock">HomeDroid Next</string>
     <string name="label_dock">Dock</string>
 
     <!-- Overview (landing screen). -->
