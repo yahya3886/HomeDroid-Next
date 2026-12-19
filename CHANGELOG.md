@@ -1,7 +1,7 @@
 # Changelog
 
 What changed in each Homedroid release, newest first. Each release also has fuller notes in
-[`docs/releases`](docs/releases) and on the [releases page](https://github.com/sudiptacmd/homedroid/releases).
+[`docs/releases`](docs/releases) and on the [HomeDroid Next releases page](https://github.com/yahya3886/HomeDroid-Next/releases).
 
 ## Unreleased
 
