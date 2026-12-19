@@ -51,6 +51,9 @@ android {
         releaseKey?.let { key ->
             create("release") {
                 storeFile = file(key.getValue("storeFile"))
+                // Modern keytool defaults to PKCS12, even when the filename ends in .jks.
+                // Allow an explicit override for legacy JKS keystores.
+                storeType = key["storeType"] ?: "PKCS12"
                 storePassword = key.getValue("storePassword")
                 keyAlias = key.getValue("keyAlias")
                 keyPassword = key.getValue("keyPassword")
