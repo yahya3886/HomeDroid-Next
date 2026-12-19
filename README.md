@@ -45,8 +45,7 @@ HomeDroid Next is a community-maintained continuation of the upstream Homedroid 
 - **IPCam capture management:** delete individual captured photos, videos and audio files from the web dashboard, with a confirmation step.
 - **Backup management:** manually delete selected backup archives from Backup Manager after confirmation.
 - **Node-RED module:** add Node-RED to the available self-hosted services.
-- **Automated APK delivery:** successful builds from the `main` branch are prepared for publication as GitHub Releases, with APK files attached.
-- **Project documentation:** add service memory/CPU estimates and Next-specific project and release information.
+- **Project documentation:** add service memory/CPU estimates and Next-specific project information.
 
 These are the Next-specific changes currently recorded in the changelog. More changes will be listed here as they are added.
 
