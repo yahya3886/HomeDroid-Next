@@ -49,7 +49,7 @@ export function parseVersion(raw) {
 export function versionCode(number, suffix = '') {
   const parts = number.split('.').map(Number);
   const [a, b, c = 0, d = 0] = parts;
-  const serial = parts.length === 3 && /^-\\d+$/.test(suffix) ? Number(suffix.slice(1)) : d;
+  const serial = parts.length === 3 && /^-\d+$/.test(suffix) ? Number(suffix.slice(1)) : d;
   return ((a * 1000 + b * 100 + c) * 10) + serial;
 }
 
