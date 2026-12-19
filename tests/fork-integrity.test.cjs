@@ -17,13 +17,20 @@ test('main APK build compiles every ABI packaged by Gradle', () => {
   for (const abi of packaged) assert.ok(built.has(abi), `${abi} is packaged but native binaries are not built on main`);
 });
 
-test('release notes extract the actual Unreleased section and it contains changes', () => {
+test('release notes extract the versioned changelog section and it contains changes', () => {
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/build.yml'), 'utf8');
   const changelog = fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8');
-  assert.match(workflow, /awk '\/\^### Unreleased\$\//);
-  const start = changelog.indexOf('### Unreleased');
-  const end = changelog.indexOf('\n## Inherited upstream history', start);
-  assert.ok(start >= 0 && end > start, 'changelog must have a bounded Unreleased section');
+  const gradle = fs.readFileSync(path.join(root, 'app/build.gradle.kts'), 'utf8');
+  assert.match(workflow, /awk -v version="\$version"/, 'release workflow must select the changelog section matching the APK version');
+  const version = gradle.match(/versionName = "([^"]+)"/)?.[1];
+  assert.ok(version, 'app versionName must be declared');
+  const heading = `### ${version}`;
+  const start = changelog.indexOf(heading);
+  const nextHeading = changelog.indexOf('\\n### ', start + heading.length);
+  const nextSection = changelog.indexOf('\\n## ', start + heading.length);
+  const ends = [nextHeading, nextSection].filter(index => index >= 0);
+  const end = ends.length ? Math.min(...ends) : changelog.length;
+  assert.ok(start >= 0 && end > start, `changelog must contain a bounded ${version} section`);
   const section = changelog.slice(start, end);
   assert.match(section, /IPCam/);
   assert.match(section, /Backup Manager/);
