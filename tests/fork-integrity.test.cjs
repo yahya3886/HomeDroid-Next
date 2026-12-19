@@ -33,7 +33,7 @@ test('release notes extract the actual Unreleased section and it contains change
 test('the app updater targets this fork and release assets match its ABI and checksum contract', () => {
   const updater = fs.readFileSync(path.join(root, 'app/src/main/java/dev/homedroid/Updater.kt'), 'utf8');
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/build.yml'), 'utf8');
-  assert.match(updater, /private const val REPO = "yahya3886\\/HomeDroid-Next"/);
-  assert.match(workflow, /homedroid-\\$version-\\$abi\\.apk/);
-  assert.match(workflow, /sha256sum homedroid-\\*\\.apk > SHA256SUMS/);
+  assert.ok(updater.includes('private const val REPO = "yahya3886/HomeDroid-Next"'));
+  assert.ok(workflow.includes('homedroid-$version-$abi.apk'));
+  assert.ok(workflow.includes('sha256sum homedroid-*.apk > SHA256SUMS'));
 });
