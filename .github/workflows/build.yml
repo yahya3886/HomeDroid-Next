@@ -128,7 +128,14 @@ jobs:
             echo
             echo "Built from commit $GITHUB_SHA."
           } > dist/RELEASE_NOTES.md
-          ls -lh dist/*.apk
+          # Publish the filenames expected by Updater.kt and include hashes so unattended
+          # updates can verify the exact APK before Android installs it.
+          for apk in dist/app-*-release.apk; do
+            abi=$(basename "$apk" | sed -E 's/^app-(.*)-release\\.apk$/\\1/')
+            mv "$apk" "dist/homedroid-$version-$abi.apk"
+          done
+          (cd dist && sha256sum homedroid-*.apk > SHA256SUMS)
+          ls -lh dist/*
 
       - name: Publish or update latest release
         env:

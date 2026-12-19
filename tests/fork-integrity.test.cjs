@@ -29,3 +29,11 @@ test('release notes extract the actual Unreleased section and it contains change
   assert.match(section, /Backup Manager/);
   assert.doesNotMatch(section, /Added the Node-RED module/i, 'inherited Node-RED must not be presented as a Next addition');
 });
+
+test('the app updater targets this fork and release assets match its ABI and checksum contract', () => {
+  const updater = fs.readFileSync(path.join(root, 'app/src/main/java/dev/homedroid/Updater.kt'), 'utf8');
+  const workflow = fs.readFileSync(path.join(root, '.github/workflows/build.yml'), 'utf8');
+  assert.match(updater, /private const val REPO = "yahya3886\\/HomeDroid-Next"/);
+  assert.match(workflow, /homedroid-\\$version-\\$abi\\.apk/);
+  assert.match(workflow, /sha256sum homedroid-\\*\\.apk > SHA256SUMS/);
+});
