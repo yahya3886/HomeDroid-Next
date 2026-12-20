@@ -87,7 +87,8 @@
         "run": [
           "/polyfin",
           "serve"
-        ]
+        ],
+        "user": "65532:65532"
       }
     ],
     "storage": {
