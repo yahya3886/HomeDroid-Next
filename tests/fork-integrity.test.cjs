@@ -61,8 +61,8 @@ test('Polyfin is available in the app catalog with persistent embedded-database 
   assert.equal(polyfin.services[0].env.POLYFIN_DATABASE, 'embedded');
   assert.equal(polyfin.services[0].user, '65532:65532');
   assert.equal(polyfin.services[0].sysvipc, true, 'embedded PostgreSQL requires System V IPC emulation');
-  assert.equal(polyfin.noticePattern?.source, 'setup_code=([A-Z0-9-]+)');
-  assert.match(polyfin.noticeText, /first administrator setup code.*\/admin\//i);
+  assert.equal(polyfin.notice?.pattern, 'setup_code=([A-Z0-9-]+)');
+  assert.match(polyfin.notice?.text, /first administrator setup code.*\/admin\//i);
   assert.deepEqual(polyfin.services[0].run, ['/polyfin', 'serve'], 'run Polyfin directly because Tini terminal process-group setup is incompatible with the proot supervisor');
   assert.deepEqual(polyfin.services[0].binds, [['@data/polyfin', '/data'], ['@storage', '/media']]);
 });
