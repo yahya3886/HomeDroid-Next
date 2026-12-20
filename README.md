@@ -54,7 +54,7 @@ These are the Next-specific changes currently recorded in the changelog. More ch
 
 - **Web dashboard** — manage services, files, settings, server status, and updates from a browser.
 - **File access** — transfer and manage files with the dashboard, SSH, and SFTP.
-- **Media server** — run Jellyfin and stream your media library.
+- **Media servers** — run Jellyfin or Polyfin and stream your media library.
 - **Photo backup** — host Immich for backing up photos and videos.
 - **Home automation** — run Home Assistant, MQTT, Node-RED, and other tools.
 - **Networking** — use Tailscale, Cloudflare Tunnel, DNS tools, port forwarding, and Wake-on-LAN.
