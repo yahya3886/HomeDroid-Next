@@ -11,6 +11,12 @@ recorded at the top of the file and in the [HomeDroid Next releases](https://git
 
 _No unreleased changes._
 
+### 2.0.1-3-beta.5
+
+- Polyfin: surface the one-time administrator setup code in the HomeDroid web dashboard, with the `/admin/` setup path.
+
+See the [2.0.1-3-beta.5 release notes](docs/releases/v2.0.1-3-beta.5.md).
+
 ### 2.0.1-3-beta.4
 
 - Polyfin: enable PRoot System V IPC emulation required by embedded PostgreSQL shared memory initialization.
