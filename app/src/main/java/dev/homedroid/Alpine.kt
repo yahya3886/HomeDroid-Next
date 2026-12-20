@@ -38,9 +38,11 @@ class Alpine(private val ctx: Context, private val paths: Paths) {
         baseEnv: Map<String, String> = BASE_ENV,
         sysvipc: Boolean = false,
         bindHome: Boolean = false,
+        user: String? = null,
     ): List<String> = buildList {
         add(paths.exe("proot"))
-        addAll(listOf("-0", "--link2symlink", "--kill-on-exit", "-r", rootfs.path, "-w", workdir))
+        if (user == null) add("-0") else addAll(listOf("-i", user))
+        addAll(listOf("--link2symlink", "--kill-on-exit", "-r", rootfs.path, "-w", workdir))
         if (sysvipc) add("--sysvipc")
         for (bind in BINDS) addAll(listOf("-b", bind))
         // Android hides these from apps; programs that read them get plausible stand-ins.
@@ -81,11 +83,12 @@ class Alpine(private val ctx: Context, private val paths: Paths) {
         workdir: String = "/root",
         baseEnv: Map<String, String> = BASE_ENV,
         sysvipc: Boolean = false,
+        user: String? = null,
     ): List<String> {
-        if (RootChroot.wants(ctx, name, rootfs == root, sysvipc)) {
+        if (RootChroot.wants(ctx, name, rootfs == root, sysvipc) && user == null) {
             RootChroot.launchCommand(ctx, paths, this, name, argv, env, binds, workdir, baseEnv)?.let { return it }
         }
-        return command(argv, env, binds, rootfs, workdir, baseEnv, sysvipc)
+        return command(argv, env, binds, rootfs, workdir, baseEnv, sysvipc, user = user)
     }
 
     /** The folders a chroot daemon sees: what proot gets through -b in [command]. */
