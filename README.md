@@ -144,6 +144,7 @@ Typical idle or light-use memory estimates; actual use depends on workload and d
 | `repeater` | 10–30 MB | medium |
 | `network` | about 5 MB | low |
 | `jellyfin` | 200–450 MB | high |
+| `polyfin` | 250–500 MB | medium |
 | `audiobookshelf` | 115–125 MB | low |
 | `qbittorrent` | 40–150 MB | medium |
 | `aria2` | 10–30 MB | low |
