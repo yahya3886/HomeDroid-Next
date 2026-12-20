@@ -11,6 +11,14 @@ recorded at the top of the file and in the [HomeDroid Next releases](https://git
 
 _No unreleased changes._
 
+### 2.0.1-3
+
+- Polyfin: add a self-hosted media server for ARM64 and AMD64 with embedded PostgreSQL and persistent media storage.
+- Polyfin: make the service compatible with HomeDroid's PRoot supervisor using its unprivileged runtime identity and System V IPC emulation.
+- Polyfin: display the first-administrator setup code in the HomeDroid web dashboard and link users to `/admin/`.
+
+See the [2.0.1-3 release notes](docs/releases/v2.0.1-3.md).
+
 ### 2.0.1-3-beta.5
 
 - Polyfin: surface the one-time administrator setup code in the HomeDroid web dashboard, with the `/admin/` setup path.
