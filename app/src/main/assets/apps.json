@@ -83,6 +83,10 @@
             "@storage",
             "/media"
           ]
+        ],
+        "run": [
+          "/polyfin",
+          "serve"
         ]
       }
     ],
