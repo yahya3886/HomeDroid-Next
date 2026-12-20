@@ -11,6 +11,7 @@ class AppsTest {
         assertEquals(26, catalog.size)
 
         val byId = catalog.associateBy { it.id }
+        assertEquals("65532:65532", byId.getValue("polyfin").services.single().user)
         assertEquals("apk", byId.getValue("jellyfin").update.kind)
         assertEquals(listOf("jellyfin", "jellyfin-web", "jellyfin-ffmpeg", "fontconfig", "font-dejavu", "harfbuzz"), byId.getValue("jellyfin").update.packages)
         assertEquals("apk", byId.getValue("qbittorrent").update.kind)
