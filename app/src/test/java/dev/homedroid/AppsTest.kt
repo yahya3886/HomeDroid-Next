@@ -13,6 +13,8 @@ class AppsTest {
         val byId = catalog.associateBy { it.id }
         assertEquals("65532:65532", byId.getValue("polyfin").services.single().user)
         assertTrue(byId.getValue("polyfin").services.single().sysvipc)
+        assertEquals("setup_code=([A-Z0-9-]+)", byId.getValue("polyfin").noticePattern?.pattern)
+        assertTrue(byId.getValue("polyfin").noticeText!!.contains("/admin/"))
         assertEquals("apk", byId.getValue("jellyfin").update.kind)
         assertEquals(listOf("jellyfin", "jellyfin-web", "jellyfin-ffmpeg", "fontconfig", "font-dejavu", "harfbuzz"), byId.getValue("jellyfin").update.packages)
         assertEquals("apk", byId.getValue("qbittorrent").update.kind)
