@@ -182,15 +182,21 @@ jobs:
           (cd dist && sha256sum homedroid-*.apk > SHA256SUMS)
           ls -lh dist/*
 
-      - name: Publish or update latest release
+      - name: Publish or update release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.release.outputs.tag }}
         run: |
+          # Beta versions must remain pre-releases and must never replace the latest stable release.
+          if [[ "$version" == *-beta* ]]; then
+            release_flags=(--prerelease)
+          else
+            release_flags=(--latest)
+          fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/*.apk dist/SHA256SUMS --clobber
-            gh release edit "$TAG" --title "HomeDroid Next ${TAG#v}" --notes-file dist/RELEASE_NOTES.md --latest
+            gh release edit "$TAG" --title "HomeDroid Next ${TAG#v}" --notes-file dist/RELEASE_NOTES.md "${release_flags[@]}"
           else
-            gh release create "$TAG" dist/*.apk dist/SHA256SUMS --title "HomeDroid Next ${TAG#v}" --notes-file dist/RELEASE_NOTES.md --latest
+            gh release create "$TAG" dist/*.apk dist/SHA256SUMS --title "HomeDroid Next ${TAG#v}" --notes-file dist/RELEASE_NOTES.md "${release_flags[@]}"
           fi
 
