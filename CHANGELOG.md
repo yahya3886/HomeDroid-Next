@@ -11,6 +11,13 @@ recorded at the top of the file and in the [HomeDroid Next releases](https://git
 
 _No unreleased changes._
 
+### 2.0.1-3-beta.1
+
+- App catalog: add Polyfin as an ARM64/AMD64 media server with embedded PostgreSQL and persistent media/data storage.
+- Polyfin: use a separate HTTP port and discovery ports so it can coexist with Jellyfin.
+
+See the [2.0.1-3-beta.1 release notes](docs/releases/v2.0.1-3-beta.1.md).
+
 ### 2.0.1-2
 
 > **One-time reinstall required:** This release introduces HomeDroid Next's permanent release-signing key. Earlier HomeDroid Next builds were signed with a different certificate, so Android cannot install this version as an in-place update over them. If you have an earlier build installed, back up any app data you need, uninstall the earlier HomeDroid Next app, then install 2.0.1-2. This is a one-time migration for this release only; future releases will use the same signing key and should update normally.
