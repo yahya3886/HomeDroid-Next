@@ -49,6 +49,52 @@
     }
   },
   {
+    "id": "polyfin",
+    "name": "Polyfin",
+    "description": "Self-hosted media server for movies, shows, live TV and music. Uses its built-in PostgreSQL database; media files are available under the shared media library.",
+    "port": 8097,
+    "arches": [
+      "arm64",
+      "amd64"
+    ],
+    "images": {
+      "server": "ghcr.io/moodiness/polyfin:0.119.0"
+    },
+    "install": "true",
+    "uninstall": "true",
+    "data": [],
+    "run": [],
+    "services": [
+      {
+        "name": "server",
+        "image": "server",
+        "env": {
+          "POLYFIN_DATABASE": "embedded",
+          "POLYFIN_LISTEN": ":8097",
+          "POLYFIN_DISCOVERY_PORT": "7360",
+          "POLYFIN_DLNA_PORT": "1901"
+        },
+        "binds": [
+          [
+            "@data/polyfin",
+            "/data"
+          ],
+          [
+            "@storage",
+            "/media"
+          ]
+        ]
+      }
+    ],
+    "storage": {
+      "path": "/media",
+      "label": "Media library"
+    },
+    "update": {
+      "kind": "oci"
+    }
+  },
+  {
     "id": "audiobookshelf",
     "name": "Audiobookshelf",
     "description": "Stream audiobooks and podcasts and sync your listening progress across devices.",
@@ -137,7 +183,9 @@
     },
     "notice": {
       "fields": {
-        "password": {"file": "/var/lib/qbittorrent/.homedroid-webui"}
+        "password": {
+          "file": "/var/lib/qbittorrent/.homedroid-webui"
+        }
       },
       "text": "Web UI login: admin / {password} (also used by the torrent command, Radarr, Sonarr and Prowlarr; if you change it in Tools → Options → Web UI, update those too)"
     },
@@ -171,7 +219,10 @@
     },
     "notice": {
       "fields": {
-        "secret": {"file": "/var/lib/aria2/aria2.conf", "pattern": "^rpc-secret=(\\S+)$"}
+        "secret": {
+          "file": "/var/lib/aria2/aria2.conf",
+          "pattern": "^rpc-secret=(\\S+)$"
+        }
       },
       "text": "RPC on this phone only, port 6800, path /jsonrpc, secret {secret} (Radarr, Sonarr and Prowlarr are connected for you)"
     },
@@ -371,7 +422,9 @@
     "name": "Home Assistant",
     "description": "Home automation hub. Network and cloud integrations work; USB radios and Bluetooth need root.",
     "port": 8123,
-    "after": ["mosquitto"],
+    "after": [
+      "mosquitto"
+    ],
     "setupNotice": true,
     "size": "≈ 900 MB",
     "arches": [
@@ -406,12 +459,27 @@
     "port": 18830,
     "size": "≈ 15 MB",
     "openable": false,
-    "connection": { "username": "homedroid", "passwordFile": "/var/lib/homedroid-mosquitto/default-password" },
+    "connection": {
+      "username": "homedroid",
+      "passwordFile": "/var/lib/homedroid-mosquitto/default-password"
+    },
     "install": "apk add --no-cache mosquitto mosquitto-clients\numask 077\ndata=/var/lib/homedroid-mosquitto\nmkdir -p \"$data\"\nif [ ! -s \"$data/passwords\" ]; then\n  if [ ! -s \"$data/default-password\" ]; then\n    password=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \\n')\n    [ \"${#password}\" -eq 32 ]\n    printf '%s\\n' \"$password\" > \"$data/default-password.tmp\"\n    mv -f \"$data/default-password.tmp\" \"$data/default-password\"\n  fi\n  mosquitto_passwd -b -c \"$data/passwords.tmp\" homedroid \"$(cat \"$data/default-password\")\"\n  mv -f \"$data/passwords.tmp\" \"$data/passwords\"\nfi\nif [ ! -e \"$data/mosquitto.conf\" ]; then\n  cat > \"$data/mosquitto.conf.tmp\" <<'CONF'\n# proot already confines this service to Homedroid's unprivileged Android UID.\nuser root\nlistener 18830 0.0.0.0\nallow_anonymous false\npassword_file /var/lib/homedroid-mosquitto/passwords\npersistence true\npersistence_location /var/lib/homedroid-mosquitto/\nlog_dest stderr\nCONF\n  mv -f \"$data/mosquitto.conf.tmp\" \"$data/mosquitto.conf\"\nfi",
     "uninstall": "apk del mosquitto mosquitto-clients",
-    "data": ["/var/lib/homedroid-mosquitto"],
-    "run": ["/usr/sbin/mosquitto", "-c", "/var/lib/homedroid-mosquitto/mosquitto.conf"],
-    "update": { "kind": "apk", "packages": ["mosquitto", "mosquitto-clients"] }
+    "data": [
+      "/var/lib/homedroid-mosquitto"
+    ],
+    "run": [
+      "/usr/sbin/mosquitto",
+      "-c",
+      "/var/lib/homedroid-mosquitto/mosquitto.conf"
+    ],
+    "update": {
+      "kind": "apk",
+      "packages": [
+        "mosquitto",
+        "mosquitto-clients"
+      ]
+    }
   },
   {
     "id": "immich",
@@ -530,7 +598,9 @@
     "env": {},
     "notice": {
       "fields": {
-        "password": {"file": "/var/lib/adguardhome/.initial-password"}
+        "password": {
+          "file": "/var/lib/adguardhome/.initial-password"
+        }
       },
       "text": "Web UI login: admin / {password} · DNS on port 1053; open the setup guide to point your devices at it"
     },
@@ -562,8 +632,12 @@
     },
     "notice": {
       "fields": {
-        "user": {"file": "/var/lib/stalwart/admin-user"},
-        "password": {"file": "/var/lib/stalwart/admin-password"}
+        "user": {
+          "file": "/var/lib/stalwart/admin-user"
+        },
+        "password": {
+          "file": "/var/lib/stalwart/admin-password"
+        }
       },
       "text": "Web admin login: {user} / {password} · open Mail in the dashboard for DNS records and mail app settings"
     },
@@ -598,7 +672,9 @@
     },
     "notice": {
       "fields": {
-        "password": {"file": "/var/lib/syncthing/.initial-password"}
+        "password": {
+          "file": "/var/lib/syncthing/.initial-password"
+        }
       },
       "text": "Web UI login: admin / {password} · show this phone's device ID under Actions → Show ID to pair your other devices"
     },
