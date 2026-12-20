@@ -42,6 +42,7 @@ object Services {
             workdir = image?.workdir ?: "/root",
             baseEnv = image?.env ?: Alpine.BASE_ENV,
             sysvipc = svc.sysvipc,
+            user = svc.user,
         )
         return Spec("${app.id}-${svc.name}", waitFor(storageDir.takeIf { usesStorage }, command), procEnv)
     }
