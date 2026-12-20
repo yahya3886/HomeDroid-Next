@@ -20,6 +20,8 @@ class ServiceDef(
     val env: Map<String, String>,
     val binds: List<Pair<String, String>>,
     val sysvipc: Boolean,
+    /** Optional guest UID:GID; null retains the default root identity. */
+    val user: String? = null,
 )
 
 /** Declarative first-run login protection/setup driver for an app, e.g. "audiobookshelf". */
@@ -232,6 +234,7 @@ class Apps(ctx: Context, private val paths: Paths) {
                 (0 until a.length()).map { a.getJSONArray(it).let { b -> b.getString(0) to b.getString(1) } }
             }.orEmpty(),
             sysvipc = o.optBoolean("sysvipc"),
+            user = o.optString("user").ifEmpty { null }?.also { require(Regex("\\d+:\\d+").matches(it)) { "invalid service user: $it" } },
         )
 
         private fun JSONArray.strings() = (0 until length()).map(::getString)
