@@ -88,7 +88,8 @@
           "/polyfin",
           "serve"
         ],
-        "user": "65532:65532"
+        "user": "65532:65532",
+        "sysvipc": true
       }
     ],
     "storage": {
