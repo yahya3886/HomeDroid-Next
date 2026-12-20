@@ -59,6 +59,7 @@ test('Polyfin is available in the app catalog with persistent embedded-database 
   assert.deepEqual(polyfin.arches, ['arm64', 'amd64']);
   assert.equal(polyfin.images.server, 'ghcr.io/moodiness/polyfin:0.119.0');
   assert.equal(polyfin.services[0].env.POLYFIN_DATABASE, 'embedded');
+  assert.equal(polyfin.services[0].user, '65532:65532');
   assert.deepEqual(polyfin.services[0].run, ['/polyfin', 'serve'], 'run Polyfin directly because Tini terminal process-group setup is incompatible with the proot supervisor');
   assert.deepEqual(polyfin.services[0].binds, [['@data/polyfin', '/data'], ['@storage', '/media']]);
 });
