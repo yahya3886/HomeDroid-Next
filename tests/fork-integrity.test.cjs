@@ -66,8 +66,8 @@ test('Polyfin is available in the app catalog with persistent embedded-database 
 test('beta releases are published as pre-releases, not latest stable releases', () => {
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/build.yml'), 'utf8');
   const gradle = fs.readFileSync(path.join(root, 'app/build.gradle.kts'), 'utf8');
-  assert.ok(gradle.includes('versionCode = 20014'));
-  assert.ok(gradle.includes('versionName = "2.0.1-3-beta.2"'));
+  assert.ok(gradle.includes('versionCode = 20015'));
+  assert.ok(gradle.includes('versionName = "2.0.1-3-beta.3"'));
   assert.ok(workflow.includes('if [[ "$TAG" == *-beta* ]]'));
   assert.ok(workflow.includes('release_flags=(--prerelease)'));
   assert.ok(workflow.includes('release_flags=(--latest)'));
