@@ -11,6 +11,12 @@ recorded at the top of the file and in the [HomeDroid Next releases](https://git
 
 _No unreleased changes._
 
+### 2.0.1-3-beta.2
+
+- Polyfin: launch the server binary directly instead of the Docker-specific Tini entrypoint, avoiding TTY process-group setup that fails under HomeDroid's proot supervisor.
+
+See the [2.0.1-3-beta.2 release notes](docs/releases/v2.0.1-3-beta.2.md).
+
 ### 2.0.1-3-beta.1
 
 - App catalog: add Polyfin as an ARM64/AMD64 media server with embedded PostgreSQL and persistent media/data storage.
