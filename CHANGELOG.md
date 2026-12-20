@@ -11,6 +11,12 @@ recorded at the top of the file and in the [HomeDroid Next releases](https://git
 
 _No unreleased changes._
 
+### 2.0.1-3-beta.3
+
+- Polyfin: run the service as its image-defined unprivileged UID/GID (65532:65532), allowing embedded PostgreSQL to initialize safely under PRoot.
+
+See the [2.0.1-3-beta.3 release notes](docs/releases/v2.0.1-3-beta.3.md).
+
 ### 2.0.1-3-beta.2
 
 - Polyfin: launch the server binary directly instead of the Docker-specific Tini entrypoint, avoiding TTY process-group setup that fails under HomeDroid's proot supervisor.
