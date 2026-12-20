@@ -92,6 +92,10 @@
         "sysvipc": true
       }
     ],
+    "notice": {
+      "pattern": "setup_code=([A-Z0-9-]+)",
+      "text": "Polyfin first administrator setup code: $1. Open /admin/ to create the administrator."
+    },
     "storage": {
       "path": "/media",
       "label": "Media library"
