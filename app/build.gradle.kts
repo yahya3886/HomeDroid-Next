@@ -42,8 +42,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // First HomeDroid Next build; subsequent builds must use increasing version codes.
-        versionCode = 20015
-        versionName = "2.0.1-3-beta.3"
+        versionCode = 20016
+        versionName = "2.0.1-3-beta.4"
         testInstrumentationRunner = "dev.homedroid.CameraHardwareTest"
     }
 
