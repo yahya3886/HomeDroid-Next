@@ -21,7 +21,7 @@ HomeDroid Next 是由社群維護的 [Homedroid](https://github.com/sudiptacmd/h
 ## 功能
 
 - **網頁控制台：** 管理服務、檔案、設定與伺服器狀態。
-- **媒體伺服器：** 在相容裝置上執行 Jellyfin。
+- **媒體伺服器：** 在相容裝置上執行 Jellyfin 或 Polyfin。
 - **相片備份：** 使用 Immich 備份相片與影片。
 - **智慧家庭：** 支援 Home Assistant、MQTT 與 Node-RED。
 - **檔案存取：** 透過控制台、SSH 和 SFTP 管理及傳輸檔案。
@@ -31,9 +31,15 @@ HomeDroid Next 是由社群維護的 [Homedroid](https://github.com/sudiptacmd/h
 
 ## HomeDroid Next 新增項目
 
-- 可從控制台刪除 IPCam 拍攝完成的照片、影片與音訊檔案。
-- 可在確認後，從 Backup Manager 手動刪除指定備份檔案。
-- 更新專案文件與資源使用量估算。
+- **IPCam 錄影管理：** 可在網頁控制台中逐一刪除已完成拍攝的照片、影片與音訊檔案，並要求確認。
+- **備份管理：** 可在確認後，從 Backup Manager 手動刪除指定備份檔案。
+- **應用程式更新器：** 檢查 HomeDroid Next 自己的版本，依裝置 ABI 選擇正確 APK，並相容新舊版 APK 檔名。
+- **MacroPads：** 將應用程式名稱翻譯為支援的應用程式語言。
+- **Polyfin 媒體伺服器：** 支援在 ARM64 與 AMD64 裝置安裝 Polyfin，使用內建 PostgreSQL 與持久化媒體儲存空間；首次建立管理員所需的設定碼會顯示在 HomeDroid 網頁控制台。
+- **發行流程：** 使用專案永久簽署金鑰，為支援的架構發布 APK，並提供 SHA-256 校驗檔。
+- **專案文件：** 維護服務記憶體／CPU 使用量估算，以及 HomeDroid Next 專屬的設定與版本資訊。
+
+詳細內容請參閱 [HomeDroid Next 2.0.1-3 版本說明](docs/releases/v2.0.1-3.md)與[變更紀錄](CHANGELOG.md)。
 
 ## 系統需求
 

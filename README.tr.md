@@ -20,17 +20,23 @@ Uygulamayı yükleyin, sunucuyu başlatın ve kontrol panelini güvenilir ağın
 
 ## HomeDroid Next yenilikleri
 
-HomeDroid Next'in ilk sürüm serisi, upstream Homedroid 2.0.1 temel alınarak **2.0.1-1** sürümüyle başlar. Next'e özgü başlıca eklemeler:
+HomeDroid Next, upstream Homedroid 2.0.1 temel alınarak geliştirilen topluluk sürümüdür. Next'e özgü başlıca eklemeler:
 
 - **IPCam kayıt yönetimi:** Kontrol panelinden çekilmiş fotoğraf, video ve ses dosyalarını onay adımıyla tek tek silme.
 - **Yedekleme yönetimi:** Backup Manager üzerinden seçilen yedek arşivlerini onaydan sonra elle silme.
-- **Proje belgeleri:** Hizmetlerin bellek/CPU tahminleri ve HomeDroid Next'e özgü proje bilgilerinin eklenmesi.
+- **Güncelleyici:** HomeDroid Next'in kendi sürümlerini kontrol etme, cihaza uygun APK mimarisini seçme ve eski/yeni APK dosya adlarını destekleme.
+- **MacroPads:** Uygulama başlığını desteklenen uygulama dillerine çevirme.
+- **Polyfin medya sunucusu:** Yerleşik PostgreSQL veritabanı ve kalıcı medya depolamasıyla ARM64 ve AMD64 cihazlara Polyfin yükleme. İlk yönetici kurulum kodu HomeDroid web kontrol panelinde gösterilir.
+- **Release sistemi:** Desteklenen mimariler için kalıcı release imzalama anahtarı ve SHA-256 kontrol dosyasıyla APK yayımlama.
+- **Proje belgeleri:** Hizmetlerin bellek/CPU tahminlerini ve Next'e özgü kurulum/sürüm bilgilerini güncel tutma.
+
+Ayrıntılar için [HomeDroid Next 2.0.1-3 sürüm notlarına](docs/releases/v2.0.1-3.md) ve [değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 ## Özellikler
 
 - **Web kontrol paneli** — Hizmetleri, dosyaları, ayarları, sunucu durumunu ve güncellemeleri tarayıcıdan yönetin.
 - **Dosya erişimi** — Kontrol paneli, SSH ve SFTP ile dosya aktarın ve yönetin.
-- **Medya sunucusu** — Medya kitaplığınızı yayınlamak için Jellyfin çalıştırın.
+- **Medya sunucuları** — Medya kitaplığınızı yayınlamak için Jellyfin veya Polyfin çalıştırın.
 - **Fotoğraf yedekleme** — Fotoğraf ve videolarınızı yedeklemek için Immich barındırın.
 - **Ev otomasyonu** — Home Assistant, MQTT, Node-RED ve diğer araçları çalıştırın.
 - **Ağ özellikleri** — Tailscale, Cloudflare Tunnel, DNS araçları, port yönlendirme ve Wake-on-LAN kullanın.
@@ -120,6 +126,7 @@ Bunlar tipik boşta veya hafif kullanım bellek tahminleridir; gerçek kullanım
 | `repeater` | 10–30 MB | orta |
 | `network` | yaklaşık 5 MB | düşük |
 | `jellyfin` | 200–450 MB | yüksek |
+| `polyfin` | 250–500 MB | orta |
 | `audiobookshelf` | 115–125 MB | düşük |
 | `qbittorrent` | 40–150 MB | orta |
 | `aria2` | 10–30 MB | düşük |

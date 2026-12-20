@@ -42,13 +42,17 @@ The project is designed to make practical server tools accessible on Android. It
 
 ## What's new in HomeDroid Next
 
-HomeDroid Next is a community-maintained continuation of the upstream Homedroid project. The first Next release line starts at **2.0.1-1** and adds the following changes on top of the upstream 2.0.1 baseline:
+HomeDroid Next is a community-maintained continuation of the upstream Homedroid project. It builds on the upstream 2.0.1 baseline with the following Next-specific additions:
 
-- **IPCam capture management:** delete individual captured photos, videos and audio files from the web dashboard, with a confirmation step.
+- **IPCam capture management:** delete individual captured photos, videos and audio files from the web dashboard after confirmation.
 - **Backup management:** manually delete selected backup archives from Backup Manager after confirmation.
-- **Project documentation:** add service memory/CPU estimates and Next-specific project information.
+- **Updater:** check HomeDroid Next's own releases, select the correct APK for the device ABI, and support legacy and current release asset names.
+- **MacroPads:** localize the app title across the supported app languages.
+- **Polyfin media server:** install Polyfin on ARM64 and AMD64 devices, using its embedded PostgreSQL database and persistent media storage. Its first-administrator setup code is surfaced in the HomeDroid web dashboard.
+- **Release pipeline:** publish APKs for supported architectures with the project's permanent release-signing key and SHA-256 checksums.
+- **Project documentation:** maintain service memory/CPU estimates and Next-specific setup and release information.
 
-These are the Next-specific changes currently recorded in the changelog. More changes will be listed here as they are added.
+See the [HomeDroid Next 2.0.1-3 release notes](docs/releases/v2.0.1-3.md) and [changelog](CHANGELOG.md) for the current release details.
 
 ## Features
 
