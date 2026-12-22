@@ -18,7 +18,8 @@ _No unreleased changes._
 - Upstream: support Valkey's built-in Lua on older versions while requiring `valkey-lua` where Valkey 9+ separates it.
 - Upstream: prevent failed HTTP/TLS connections from crashing the server; improve mobile navigation and language settings.
 - Battery Guard: add another charge-control path and avoid trailing newlines rejected by some kernel drivers.
-- Preserve HomeDroid Next's Polyfin service identity, System V IPC configuration, catalog notice and all Next-specific features.
+- Carry forward Next-specific IPCam capture deletion, confirmed Backup Manager archive deletion, the HomeDroid Next updater and localized MacroPads title.
+- Preserve Polyfin's unprivileged service identity, System V IPC configuration, persistent media storage and first-admin setup notice.
 
 See the [2.0.2 release notes](docs/releases/v2.0.2.md).
 
