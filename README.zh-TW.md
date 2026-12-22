@@ -41,7 +41,7 @@ HomeDroid Next 是由社群維護的 [Homedroid](https://github.com/sudiptacmd/h
 
 本版本也包含上游 Homedroid 2.0.2 改進：為 YTPTube 與 Python 多程序提供各模組專屬的 `/dev/shm`、改善網路切換後的 Git 自動重新部署、修正舊版 Alpine 上 Immich/Romm 的 Valkey/Lua 相容性、加強 HTTP/TLS 連線錯誤處理、改善 Battery Guard 充電控制，以及修正行動版導覽與語言選擇器。
 
-詳細內容請參閱 [HomeDroid Next 2.0.2 版本說明](docs/releases/v2.0.2.md)與[變更紀錄](CHANGELOG.md)。
+詳細內容請參閱 [HomeDroid Next 2.0.2-1 版本說明](docs/releases/v2.0.2-1.md)與[變更紀錄](CHANGELOG.md)。
 
 ## 系統需求
 

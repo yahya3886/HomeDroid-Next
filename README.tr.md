@@ -32,7 +32,7 @@ HomeDroid Next, upstream Homedroid 2.0.2 temel alınarak geliştirilen topluluk 
 
 Upstream 2.0.2 düzeltmeleri de dahildir: YTPTube ve Python multiprocessing için modüllere özel `/dev/shm`, ağ değişikliklerinden sonra daha güvenilir Git otomatik yeniden dağıtımı, eski Alpine sürümlerinde Immich/Romm Valkey-Lua uyumluluğu, daha güvenli HTTP/TLS bağlantı yönetimi, Battery Guard şarj kontrolü iyileştirmeleri ve mobil gezinme/dil seçici düzeltmeleri.
 
-Ayrıntılar için [HomeDroid Next 2.0.2 sürüm notlarına](docs/releases/v2.0.2.md) ve [değişiklik günlüğüne](CHANGELOG.md) bakın.
+Ayrıntılar için [HomeDroid Next 2.0.2-1 sürüm notlarına](docs/releases/v2.0.2-1.md) ve [değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 ## Özellikler
 

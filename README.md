@@ -54,7 +54,7 @@ HomeDroid Next is a community-maintained continuation of the upstream Homedroid 
 
 Upstream 2.0.2 improvements are included too: private per-module `/dev/shm` for YTPTube and Python multiprocessing, more reliable Git auto-deploy checks after network changes, Valkey/Lua compatibility for Immich and Romm on older Alpine versions, safer HTTP/TLS connection handling, improved Battery Guard charge-control writes, and mobile navigation and language-picker fixes.
 
-See the [HomeDroid Next 2.0.2 release notes](docs/releases/v2.0.2.md) and [changelog](CHANGELOG.md) for the current release details.
+See the [HomeDroid Next 2.0.2-1 release notes](docs/releases/v2.0.2-1.md) and [changelog](CHANGELOG.md) for the current release details.
 
 ## Features
 

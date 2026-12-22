@@ -11,7 +11,7 @@ recorded at the top of the file and in the [HomeDroid Next releases](https://git
 
 _No unreleased changes._
 
-### 2.0.2
+### 2.0.2-1
 
 - Upstream: provide each PRoot rootfs with a private writable `/dev/shm`, fixing YTPTube/Python multiprocessing on Android.
 - Upstream: make Git auto-deploy polling resilient to DNS changes, noisy `git ls-remote` output and unexpected failures.
@@ -21,7 +21,7 @@ _No unreleased changes._
 - Carry forward Next-specific IPCam capture deletion, confirmed Backup Manager archive deletion, the HomeDroid Next updater and localized MacroPads title.
 - Preserve Polyfin's unprivileged service identity, System V IPC configuration, persistent media storage and first-admin setup notice.
 
-See the [2.0.2 release notes](docs/releases/v2.0.2.md).
+See the [2.0.2 release notes](docs/releases/v2.0.2-1.md).
 
 ### 2.0.1-3
 

@@ -42,8 +42,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Match upstream 2.0.2 while keeping Next's release history monotonic.
-        versionCode = 20020
-        versionName = "2.0.2"
+        versionCode = 20021
+        versionName = "2.0.2-1"
         testInstrumentationRunner = "dev.homedroid.CameraHardwareTest"
     }
 
