@@ -103,6 +103,16 @@ class UpdaterCoreTest {
         assertNull("a final beats its beta", UpdaterCore.autoInstallRefusal("1.4.0", "1.4.0-beta", sums, apk))
     }
 
+    @Test fun comparesHomeDroidNextReleaseSerialsAfterTheUpstreamBaseVersion() {
+        assertTrue(UpdaterCore.newer("2.0.2-1", "2.0.2"))
+        assertFalse(UpdaterCore.newer("2.0.2", "2.0.2-1"))
+        assertTrue(UpdaterCore.newer("2.0.1-3", "2.0.1-2"))
+        assertTrue(UpdaterCore.newer("2.0.1-3-beta.5", "2.0.1-2"))
+        assertTrue(UpdaterCore.newer("2.0.1-3-beta.5", "2.0.1-3-beta.4"))
+        assertFalse(UpdaterCore.newer("2.0.1-3-beta.5", "2.0.1-3"))
+        assertTrue(UpdaterCore.newer("2.0.1-3", "2.0.1-3-beta.5"))
+    }
+
     @Test fun downgradeAndSignerChecks() {
         assertTrue(UpdaterCore.isDowngrade(93, 94))
         assertFalse(UpdaterCore.isDowngrade(94, 94))

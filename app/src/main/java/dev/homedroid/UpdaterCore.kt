@@ -123,6 +123,19 @@ object UpdaterCore {
         }
         val suffixA = a.substringAfter('-', "")
         val suffixB = b.substringAfter('-', "")
+        fun suffix(value: String): Triple<Long, Boolean, Long>? {
+            if (value.isEmpty()) return Triple(0L, false, 0L)
+            value.toLongOrNull()?.let { return Triple(it, false, 0L) }
+            val beta = Regex("(?:(\\d+)-)?beta(?:\\.(\\d+))?").matchEntire(value) ?: return null
+            return Triple(beta.groupValues[1].toLongOrNull() ?: 0L, true, beta.groupValues[2].toLongOrNull() ?: 0L)
+        }
+        val parsedA = suffix(suffixA)
+        val parsedB = suffix(suffixB)
+        if (parsedA != null && parsedB != null) {
+            if (parsedA.first != parsedB.first) return parsedA.first > parsedB.first
+            if (parsedA.second != parsedB.second) return !parsedA.second
+            return parsedA.third > parsedB.third
+        }
         if (suffixA.isEmpty()) return suffixB.isNotEmpty()
         if (suffixB.isEmpty()) return false
         val numberA = suffixA.toLongOrNull()
