@@ -41,9 +41,9 @@ android {
         applicationId = if (providers.gradleProperty("cameraTest").orNull == "true") "dev.homedroid.cameratest" else "dev.homedroid"
         minSdk = 26
         targetSdk = 36
-        // First HomeDroid Next build; subsequent builds must use increasing version codes.
-        versionCode = 20018
-        versionName = "2.0.1-3"
+        // Match upstream 2.0.2 while keeping Next's release history monotonic.
+        versionCode = 20020
+        versionName = "2.0.2"
         testInstrumentationRunner = "dev.homedroid.CameraHardwareTest"
     }
 

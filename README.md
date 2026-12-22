@@ -42,7 +42,7 @@ The project is designed to make practical server tools accessible on Android. It
 
 ## What's new in HomeDroid Next
 
-HomeDroid Next is a community-maintained continuation of the upstream Homedroid project. It builds on the upstream 2.0.1 baseline with the following Next-specific additions:
+HomeDroid Next is a community-maintained continuation of the upstream Homedroid project. It builds on the upstream 2.0.2 baseline with the following Next-specific additions:
 
 - **IPCam capture management:** delete individual captured photos, videos and audio files from the web dashboard after confirmation.
 - **Backup management:** manually delete selected backup archives from Backup Manager after confirmation.
@@ -52,7 +52,9 @@ HomeDroid Next is a community-maintained continuation of the upstream Homedroid 
 - **Release pipeline:** publish APKs for supported architectures with the project's permanent release-signing key and SHA-256 checksums.
 - **Project documentation:** maintain service memory/CPU estimates and Next-specific setup and release information.
 
-See the [HomeDroid Next 2.0.1-3 release notes](docs/releases/v2.0.1-3.md) and [changelog](CHANGELOG.md) for the current release details.
+Upstream 2.0.2 improvements are included too: private per-module `/dev/shm` for YTPTube and Python multiprocessing, more reliable Git auto-deploy checks after network changes, Valkey/Lua compatibility for Immich and Romm on older Alpine versions, safer HTTP/TLS connection handling, improved Battery Guard charge-control writes, and mobile navigation and language-picker fixes.
+
+See the [HomeDroid Next 2.0.2 release notes](docs/releases/v2.0.2.md) and [changelog](CHANGELOG.md) for the current release details.
 
 ## Features
 

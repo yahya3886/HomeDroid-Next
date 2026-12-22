@@ -34,6 +34,7 @@ object BatteryGuardCore {
         ChargeControl("/sys/class/power_supply/battery/charging_enabled", "0", "1"),
         ChargeControl("/sys/class/power_supply/battery/battery_charging_enabled", "0", "1"),
         ChargeControl("/sys/class/power_supply/battery/charge_disable", "1", "0"),
+        ChargeControl("/sys/class/power_supply/charger/charge_disable", "1", "0"),
         ChargeControl("/proc/mtk_battery_cmd/current_cmd", "0 1", "0 0"),
     )
 
@@ -125,7 +126,7 @@ object BatteryGuardCore {
 
     /** The script that writes [action]'s value to [control]. Quoted for the root shell. */
     fun writeScript(control: ChargeControl, action: Action): String =
-        "printf '%s\\n' ${RootCore.quote(control.value(action))} > ${RootCore.quote(control.path)}"
+        "printf '%s' ${RootCore.quote(control.value(action))} > ${RootCore.quote(control.path)}"
 
     /** The script that prints which of the known control files exist on this phone, one per line. */
     fun detectScript(): String = CHARGE_CONTROLS.joinToString("\n") { "if [ -e ${RootCore.quote(it.path)} ]; then echo ${RootCore.quote(it.path)}; fi" }

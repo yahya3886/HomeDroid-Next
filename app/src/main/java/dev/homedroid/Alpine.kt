@@ -45,6 +45,8 @@ class Alpine(private val ctx: Context, private val paths: Paths) {
         addAll(listOf("--link2symlink", "--kill-on-exit", "-r", rootfs.path, "-w", workdir))
         if (sysvipc) add("--sysvipc")
         for (bind in BINDS) addAll(listOf("-b", bind))
+        // Android has no /dev/shm; provide a private writable mount for POSIX semaphores and shared memory.
+        addAll(ShmCore.bindArgs(shmDir(rootfs).path))
         // Android hides these from apps; programs that read them get plausible stand-ins.
         for (name in FAKE_PROC.keys + "meminfo") addAll(listOf("-b", "${File(meta, "proc/$name").path}:/proc/$name"))
         addAll(homeBind(paths.home.path, bindHome))
@@ -66,6 +68,15 @@ class Alpine(private val ctx: Context, private val paths: Paths) {
         add("-i")
         for ((k, v) in baseEnv + env) add("$k=$v")
         addAll(argv)
+    }
+
+    /** App-private folder bound at /dev/shm for [rootfs]; created before any process starts. */
+    private fun shmDir(rootfs: File): File {
+        val name = if (rootfs == root) "alpine" else rootfs.name
+        return File(ShmCore.hostDir(ctx.filesDir.path, name)).also {
+            if (!it.isDirectory) it.mkdirs()
+            it.setReadable(true, false); it.setWritable(true, false); it.setExecutable(true, false)
+        }
     }
 
     /**
@@ -369,8 +380,11 @@ class Alpine(private val ctx: Context, private val paths: Paths) {
     fun prepareRootfs(dir: File) {
         val etc = File(dir, "etc").also { it.mkdirs() }
         File(etc, "resolv.conf").let {
+            val conf = DnsConfig.resolvConf(dnsServers())
+            // Avoid rewriting an unchanged file while running processes may be reading it.
+            if (!java.nio.file.Files.isSymbolicLink(it.toPath()) && it.isFile && runCatching { it.readText() }.getOrNull() == conf) return@let
             it.delete() // images often ship it as a symlink into /run
-            it.writeText(DnsConfig.resolvConf(dnsServers()))
+            it.writeText(conf)
         }
         File(etc, "hosts").let {
             if (!it.exists() || it.length() == 0L) it.writeText("127.0.0.1 localhost\n::1 localhost\n")

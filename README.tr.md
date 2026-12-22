@@ -20,7 +20,7 @@ Uygulamayı yükleyin, sunucuyu başlatın ve kontrol panelini güvenilir ağın
 
 ## HomeDroid Next yenilikleri
 
-HomeDroid Next, upstream Homedroid 2.0.1 temel alınarak geliştirilen topluluk sürümüdür. Next'e özgü başlıca eklemeler:
+HomeDroid Next, upstream Homedroid 2.0.2 temel alınarak geliştirilen topluluk sürümüdür. Next'e özgü başlıca eklemeler:
 
 - **IPCam kayıt yönetimi:** Kontrol panelinden çekilmiş fotoğraf, video ve ses dosyalarını onay adımıyla tek tek silme.
 - **Yedekleme yönetimi:** Backup Manager üzerinden seçilen yedek arşivlerini onaydan sonra elle silme.
@@ -30,7 +30,9 @@ HomeDroid Next, upstream Homedroid 2.0.1 temel alınarak geliştirilen topluluk 
 - **Release sistemi:** Desteklenen mimariler için kalıcı release imzalama anahtarı ve SHA-256 kontrol dosyasıyla APK yayımlama.
 - **Proje belgeleri:** Hizmetlerin bellek/CPU tahminlerini ve Next'e özgü kurulum/sürüm bilgilerini güncel tutma.
 
-Ayrıntılar için [HomeDroid Next 2.0.1-3 sürüm notlarına](docs/releases/v2.0.1-3.md) ve [değişiklik günlüğüne](CHANGELOG.md) bakın.
+Upstream 2.0.2 düzeltmeleri de dahildir: YTPTube ve Python multiprocessing için modüllere özel `/dev/shm`, ağ değişikliklerinden sonra daha güvenilir Git otomatik yeniden dağıtımı, eski Alpine sürümlerinde Immich/Romm Valkey-Lua uyumluluğu, daha güvenli HTTP/TLS bağlantı yönetimi, Battery Guard şarj kontrolü iyileştirmeleri ve mobil gezinme/dil seçici düzeltmeleri.
+
+Ayrıntılar için [HomeDroid Next 2.0.2 sürüm notlarına](docs/releases/v2.0.2.md) ve [değişiklik günlüğüne](CHANGELOG.md) bakın.
 
 ## Özellikler
 

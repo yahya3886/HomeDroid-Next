@@ -523,6 +523,35 @@ object UploadArchive {
  * in place on their next build.
  */
 object GitDeploy {
+    private val SHA = Regex("[0-9a-f]{40}")
+
+    /** Outcome of one auto-deploy poll of a branch. */
+    sealed class Poll {
+        object Redeploy : Poll()
+        object UpToDate : Poll()
+        class Failed(val reason: String) : Poll()
+    }
+
+    /** Parse git ls-remote output while ignoring warning lines and rejecting ambiguous refs. */
+    fun parseRemoteHead(lines: List<String>, branch: String): String? {
+        val found = lines.mapNotNull { raw ->
+            val line = raw.trim()
+            val sha = line.substringBefore('\t').trim()
+            if (!SHA.matches(sha)) null else sha to line.substringAfter('\t', "").trim()
+        }
+        val exact = found.filter { it.second == "refs/heads/$branch" }
+        return (if (exact.isNotEmpty()) exact else found).map { it.first }.distinct().singleOrNull()
+    }
+
+    fun poll(rc: Int, lines: List<String>, branch: String, stored: String?): Poll {
+        if (rc != 0) {
+            val tail = lines.map { it.trim() }.lastOrNull { it.isNotEmpty() }
+            return Poll.Failed("git ls-remote exited with $rc" + (tail?.let { ": ${it.take(160)}" } ?: ""))
+        }
+        val head = parseRemoteHead(lines, branch) ?: return Poll.Failed("no commit found for branch $branch")
+        return if (head == stored?.trim()) Poll.UpToDate else Poll.Redeploy
+    }
+
     fun gitDir(id: String, meta: String = "/srv/.homedroid") = "$meta/$id.git"
 
     /** Needs `$dir`, `$meta`, `$REPO`, `$BRANCH` set; leaves the shell in the project directory. */

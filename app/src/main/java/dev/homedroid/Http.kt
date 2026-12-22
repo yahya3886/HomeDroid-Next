@@ -160,7 +160,11 @@ class Http(
                 }
                 clients.add(client)
                 try {
-                    pool.execute { try { serve(client) } finally { clients.remove(client) } }
+                    pool.execute {
+                        // A throwable on a pool thread can terminate the app; only VM errors escape.
+                        try { serve(client) } catch (e: VirtualMachineError) { throw e } catch (_: Throwable) {
+                        } finally { clients.remove(client) }
+                    }
                 } catch (_: RejectedExecutionException) {
                     clients.remove(client)
                     client.close()
@@ -180,7 +184,7 @@ class Http(
     private fun serve(client: Socket) = client.use {
         client.soTimeout = 8_000
         val peer = (client as? javax.net.ssl.SSLSocket)?.let {
-            try { it.startHandshake() } catch (_: IOException) { return@use }
+            try { it.startHandshake() } catch (_: Exception) { return@use }
             ClusterTls.clientFingerprint(it)
         }
         val input = BufferedInputStream(client.getInputStream())
