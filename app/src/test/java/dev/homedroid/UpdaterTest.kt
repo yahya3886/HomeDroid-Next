@@ -24,14 +24,19 @@ class UpdaterTest {
         assertNull(Updater.newest(JSONArray()))
     }
 
-    @Test fun aFinalReleaseBeatsItsBeta() {
+    @Test fun numberedNextReleaseBeatsTheMatchingUpstreamVersion() {
         assertTrue(Updater.newer("1.0.0", "1.0.0-beta"))
         assertFalse(Updater.newer("0.9.3-beta", "0.9.3-beta"))
         assertTrue(Updater.newer("0.9.10-beta", "0.9.9-beta"))
         assertTrue(Updater.newer("2.0.1-2", "2.0.1-1"))
         assertFalse(Updater.newer("2.0.1-1", "2.0.1-2"))
-        assertTrue(Updater.newer("2.0.1", "2.0.1-1"))
+        assertTrue(Updater.newer("2.0.1", "2.0.1-beta"))
+        assertFalse(Updater.newer("2.0.1", "2.0.1-1"))
+        assertTrue(Updater.newer("2.0.1-1", "2.0.1"))
+        assertTrue(Updater.newer("2.0.2-1", "2.0.2"))
+        assertFalse(Updater.newer("2.0.2", "2.0.2-1"))
     }
+
     @Test fun picksTheHighestSequentialNextRelease() {
         val list = JSONArray().put(release("v2.0.1-1")).put(release("v2.0.1-2"))
         assertEquals("v2.0.1-2", Updater.newest(list)?.getString("tag_name"))
